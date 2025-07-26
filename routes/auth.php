@@ -5,7 +5,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('/v1/login', [LoginController::class, 'login'])->name('login');
+Route::post('/v1/login', [LoginController::class, 'login'])->name('api.login');
 Route::post('/v1/register', [RegisterController::class, 'employeeRegister'])->name('register.employee');
 Route::post('/v1/register-company', [RegisterController::class, 'companyRegister'])->name('register.company');
 Route::post('/v1/resend-otp', [RegisterController::class, 'resendOtp'])->name('resend-otp');

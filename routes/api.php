@@ -13,8 +13,6 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::put('/v1/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/v1/company', [CompanyProfileController::class, 'update'])->name('company.update');
 
-    Route::get('/v1/homepage', [HomePageController::class, 'index'])->name('home.index');
-    Route::get('/v1/homepage/{id}', [HomePageController::class, 'details'])->name('home.details');
 
     Route::middleware(['auth:sanctum', 'verified', Authorization::class])->group(function () {
         Route::get('/v1/jobs', [JobPostingController::class, 'getJobPostings'])->name('job.get');
@@ -24,5 +22,8 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
         Route::delete('/v1/jobs/{id}', [JobPostingController::class, 'deleteJobPosting'])->name('job.delete');
     });
 });
+Route::get('/v1/homepage', [HomePageController::class, 'index'])->name('home.index');
+Route::get('/v1/homepage/{id}', [HomePageController::class, 'details'])->name('home.details');
+
 
 require __DIR__ . "/auth.php";
