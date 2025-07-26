@@ -19,6 +19,7 @@ class JobPosting extends Model
         'contact_email',
         'status',
         'job_type',
+        'description',
         'location',
         'application_link'
     ];

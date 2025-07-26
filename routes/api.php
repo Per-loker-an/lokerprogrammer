@@ -8,13 +8,12 @@ use App\Http\Middleware\Authorization;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth:sanctum', 'verified'])->group(function () {
+Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/v1/profile', [ProfileController::class, 'profile'])->name('profile.show');
     Route::put('/v1/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/v1/company', [CompanyProfileController::class, 'update'])->name('company.update');
 
-
-    Route::middleware(['auth:sanctum', 'verified', Authorization::class])->group(function () {
+    Route::middleware(['auth:sanctum', Authorization::class])->group(function () {
         Route::get('/v1/jobs', [JobPostingController::class, 'getJobPostings'])->name('job.get');
         Route::post('/v1/jobs', [JobPostingController::class, 'postJob'])->name('job.post');
         Route::put('/v1/jobs/{id}', [JobPostingController::class, 'updateJobPosting'])->name('job.update');

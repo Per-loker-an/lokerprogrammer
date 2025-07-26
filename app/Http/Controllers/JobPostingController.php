@@ -21,6 +21,7 @@ class JobPostingController extends Controller
                 'job_type' => 'required|string|max:100',
                 'location' => 'required|string|max:255',
                 'application_link' => 'nullable|url|max:255',
+                'description' => 'sometimes|string|max:8000',
             ]);
 
             $companyProfileId = $request->user()->companyProfile->id ?? null;
@@ -55,6 +56,7 @@ class JobPostingController extends Controller
             'job_type' => 'sometimes|string|max:100',
             'location' => 'sometimes|string|max:255',
             'application_link' => 'sometimes|url|max:255',
+            'description' => 'sometimes|string|max:8000',
             ]);
 
             $jobPosting = JobPosting::findOrFail($id);
@@ -72,10 +74,19 @@ class JobPostingController extends Controller
     {
         try {
             $jobPosting = JobPosting::findOrFail($id);
-            $jobPosting->status = 'closed';
+            $status = null;
+            if ($jobPosting->status === 'open') {
+                $jobPosting->status = 'closed';
+                $status = "Closed!";
+            } else if ($jobPosting->status === 'closed') {
+                $jobPosting->status = 'open';
+                $status = "Opened!";
+            } else {
+                $jobPosting->status = 'closed';
+            }
             $jobPosting->save();
 
-            return response()->json(['message' => 'Closed!'], 200);
+            return response()->json(['message' => $status], 200);
         } catch (\Exception $e) {
             Log::error('Job posting close failed', ['error' => $e->getMessage()]);
             return response()->json(['message' => 'Failed to close job posting'], 500);

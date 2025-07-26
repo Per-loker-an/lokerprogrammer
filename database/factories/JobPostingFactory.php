@@ -33,6 +33,7 @@ class JobPostingFactory extends Factory
             'application_link' => $this->faker->boolean(70) ? $this->faker->url() : null,
             'status' => $this->faker->randomElement(['open', 'closed']),
             'location' => $this->faker->city(),
+            'description' => $this->faker->paragraphs(2, true),
             'job_type' => $this->faker->randomElement([
                 'full_time',
                 'part_time',

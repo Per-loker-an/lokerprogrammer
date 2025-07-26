@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Registration - Your App</title>
+    <title>Registration - {{ config('app.name') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
@@ -205,7 +205,6 @@
             // Handle registration type selection
             $('input[name="registration_type"]').change(function() {
                 const selectedType = $(this).val();
-                const roleInput = $('#roleInput');
                 const companyNameField = $('#companyNameField');
                 const companyNameInput = $('#company_name');
                 const btnText = $('#btnText');
@@ -227,12 +226,10 @@
 
                 // Update form based on selection
                 if (selectedType === 'company') {
-                    roleInput.val('company');
                     companyNameField.removeClass('hidden');
                     companyNameInput.attr('required', true);
                     btnText.text('Register as Company');
                 } else {
-                    roleInput.val('employee');
                     companyNameField.addClass('hidden');
                     companyNameInput.attr('required', false);
                     btnText.text('Register as Employee');
@@ -255,8 +252,8 @@
                 btnText.text('Processing...');
                 alertContainer.empty();
 
-                // Determine the endpoint
-                const endpoint = registrationType === 'company' ? '{!! route('register.company') !!}' : '{!! route('register.employee') !!}';
+                // Determine the endpoint based on your API routes
+                const endpoint = registrationType === 'company' ? '/api/v1/register-company' : '/api/v1/register';
 
                 // Prepare form data
                 const formData = new FormData(this);
@@ -268,33 +265,11 @@
                     processData: false,
                     contentType: false,
                     headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'Accept': 'application/json'
                     },
                     success: function(response) {
-                        alertContainer.html(`
-                            <div class="bg-green-50 border border-green-200 rounded-md p-4">
-                                <div class="flex">
-                                    <div class="flex-shrink-0">
-                                        <svg class="h-5 w-5 text-green-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                                        </svg>
-                                    </div>
-                                    <div class="ml-3">
-                                        <p class="text-sm font-medium text-green-800">
-                                            ${response.message}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        `);
-
-                        // Reset form
-                        $('#registrationForm')[0].reset();
-
-                        // Redirect after success (optional)
-                        setTimeout(function() {
-                            window.location.href = '/login';
-                        }, 2000);
+                        window.location.href = '/verify-otp?email=' + encodeURIComponent($('#email').val());
                     },
                     error: function(xhr) {
                         let errorMessage = 'Registration failed. Please try again.';

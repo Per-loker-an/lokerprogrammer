@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Login - Your App</title>
+    <title>Login - {{ config('app.name') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
@@ -210,19 +210,17 @@
                         $('#roleText').text(`Logged in as ${response.role.charAt(0).toUpperCase() + response.role.slice(1)}`);
                         roleBadge.removeClass('hidden');
 
-                        // Store token in localStorage (if needed for API calls)
-                        if (response.token) {
-                            localStorage.setItem('auth_token', response.token);
-                        }
+                        // Store token in localStorage
+                        localStorage.setItem('auth_token', response.token);
 
                         // Redirect based on role after a short delay
                         setTimeout(function() {
                             if (response.role === 'employee') {
-                                window.location.href = '/dashboard/employee';
+                                window.location.href = '/'; // Redirect to homepage for employee
                             } else if (response.role === 'company') {
-                                window.location.href = '/dashboard/company';
+                                window.location.href = '/dashboard'; // Redirect to dashboard for company
                             } else {
-                                window.location.href = '/dashboard';
+                                window.location.href = '/dashboard'; // Default redirect
                             }
                         }, 2000);
                     },
@@ -244,6 +242,10 @@
                                 });
                                 errorDetails += '</ul>';
                             }
+                        } else if (xhr.status === 401) {
+                            errorMessage = 'Invalid credentials. Please check your email and password.';
+                        } else if (xhr.status === 500) {
+                            errorMessage = 'Server error. Please try again later.';
                         }
 
                         alertContainer.html(`

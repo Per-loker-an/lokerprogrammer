@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JobPortal - Temukan Pekerjaan Impian Anda</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ config('app.name') }}</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -75,6 +76,40 @@
             padding: 40px;
             color: #6c757d;
         }
+
+        /* New styles for job details */
+        .job-detail-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .job-detail-label {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .detail-icon {
+            width: 24px;
+            text-align: center;
+            margin-right: 8px;
+            color: #6c757d;
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .profile-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 8px;
+        }
+
+        .dropdown-toggle::after {
+            display: none;
+        }
     </style>
 </head>
 
@@ -83,7 +118,7 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
         <div class="container">
             <a class="navbar-brand fw-bold text-primary" href="#">
-                <i class="fas fa-briefcase me-2"></i>JobPortal
+                <i class="fas fa-briefcase me-2"></i>{{ config('app.name') }}
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -100,13 +135,8 @@
                         <a class="nav-link" href="#">Gaji</a>
                     </li>
                 </ul>
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('login') }}">Masuk</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="btn btn-primary" href="{{ route('register') }}">Daftar</a>
-                    </li>
+                <ul class="navbar-nav" id="authNav">
+                    <!-- Auth links will be populated by JavaScript -->
                 </ul>
             </div>
         </div>
@@ -245,7 +275,6 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-                    <button type="button" class="btn btn-primary">Lamar Sekarang</button>
                 </div>
             </div>
         </div>
@@ -257,12 +286,97 @@
             constructor() {
                 this.currentPage = 1;
                 this.currentFilters = {};
+                this.isAuthenticated = this.checkAuthStatus();
+                if (this.isAuthenticated) {
+                    this.userProfile = this.getUserProfile();
+                }
                 this.init();
             }
 
-            init() {
+            async init() {
+                if (this.isAuthenticated && this.userProfile) {
+                    this.userProfile = await  this.userProfile
+                }
+                this.renderAuthNav(); // Render auth navigation
                 this.loadJobs();
                 this.bindEvents();
+            }
+
+            checkAuthStatus() {
+                const token = localStorage.getItem('auth_token')
+                return !!token;
+            }
+
+            async getUserProfile() {
+                try {
+                    const response = await fetch('/api/v1/profile', {
+                        headers: {
+                            'Authorization': 'Bearer ' + (localStorage.getItem('auth_token') || ''),
+                            'Accept': 'application/json'
+                        }
+                    });
+                    const profile = await response.json();
+                    return profile;
+                } catch (error) {
+                    console.error('Profile API error', error);
+                    return null
+                }
+            }
+
+            renderAuthNav() {
+                const authNav = document.getElementById('authNav');
+
+                if (this.isAuthenticated) {
+                    authNav.innerHTML = `
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                                ${this.userProfile?.avatar
+                                    ? `<img src="${this.userProfile.avatar}" class="profile-img" alt="Profile">`
+                                    : `<i class="fas fa-user-circle me-1"></i>`}
+                                ${this.userProfile?.name || 'Profile'}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="/dashboard"><i class="fas fa-tachometer-alt me-2"></i> Dashboard</a></li>
+                                <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i> Profile</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                            </ul>
+                        </li>
+                    `;
+
+                    // Add logout functionality
+                    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.logout();
+                    });
+                } else {
+                    authNav.innerHTML = `
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('login') }}">Masuk</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-primary" href="{{ route('register') }}">Daftar</a>
+                        </li>
+                    `;
+                }
+            }
+
+            // Logout function
+            async logout() {
+                try {
+                    await fetch('/api/v1/logout', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': 'Bearer ' + (localStorage.getItem('auth_token') || ''),
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                        }
+                    });
+                    localStorage.removeItem('auth_token');
+                    window.location.href = '/login';
+                } catch (e) {
+                    console.error('Logout API error', e);
+                }
             }
 
             bindEvents() {
@@ -307,8 +421,6 @@
                     this.renderPagination(data);
                     this.updateResultsCount(data.total);
 
-                    console.log(data.data[0].id)
-
                 } catch (error) {
                     console.error('Error loading jobs:', error);
                     this.showError('Gagal memuat lowongan kerja');
@@ -348,7 +460,6 @@
             renderJobs(jobs) {
                 const container = document.getElementById('jobResults');
                 const noResults = document.getElementById('noResults');
-                console.log(jobs[0].id)
 
                 if (!jobs || jobs.length === 0) {
                     container.innerHTML = '';
@@ -396,7 +507,7 @@
                 container.querySelectorAll('.view-details, .job-title-link').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         e.preventDefault();
-                        this.showJobDetails(e.target.dataset.jobId);
+                        this.showJobDetails(e.target.closest('[data-job-id]').dataset.jobId);
                     });
                 });
             }
@@ -447,105 +558,176 @@
                 });
             }
 
+            checkAuthStatus() {
+                const token = localStorage.getItem('auth_token')
+                return !!token; // Return true jika token ada
+            }
+
             async showJobDetails(id) {
                 try {
                     const response = await fetch(`/api/v1/homepage/${id}`);
+                    if (!response.ok) {
+                        throw new Error('Job not found');
+                    }
                     const job = await response.json();
-                    console.log(job);
 
                     document.getElementById('jobDetailTitle').textContent = job.title;
-                    document.getElementById('jobDetailContent').innerHTML = `
-                        <div>
-                            <div>
-                                <div>
-                                    <h2>${job.title || 'Judul Tidak Tersedia'}</h2>
-                                    <p>${job.company ? job.company.company_name : 'Perusahaan Tidak Tersedia'}</p>
 
-                                    <div>
-                                        <i class="fas fa-map-marker-alt"></i>
-                                        <p>${job.location || 'Lokasi Tidak Tersedia'}</p>
-                                    </div>
+                    // Format job details
+                    const jobDetailsHTML = `
+                        <div class="job-detail-section">
+                            <h4>${job.title}</h4>
+                            <p class="text-muted">${job.company ? job.company.company_name : 'Perusahaan Tidak Diketahui'}</p>
+                        </div>
 
+                        <div class="job-detail-section">
+                            <div class="d-flex flex-wrap gap-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-map-marker-alt detail-icon"></i>
                                     <div>
-                                        <span>
-                                            ${this.formatJobType(job.job_type)}
-                                        </span>
-                                    </div>
-
-                                    ${job.salary_range ? `
-                                    <div>
-                                        <h6>Rentang Gaji</h6>
-                                        <p>${job.salary_range}</p>
-                                    </div>
-                                    ` : ''}
-
-                                    <div>
-                                        <h6>Deskripsi</h6>
-                                        <p>${job.description || 'Deskripsi tidak tersedia'}</p>
+                                        <div class="job-detail-label">Lokasi</div>
+                                        <div>${job.location || 'Tidak tersedia'}</div>
                                     </div>
                                 </div>
 
-                                <div>
-                                    ${job.requirements ? `
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-briefcase detail-icon"></i>
                                     <div>
-                                        <h6>Persyaratan</h6>
-                                        <div>
-                                            ${this.formatRequirements(job.requirements)}
-                                        </div>
+                                        <div class="job-detail-label">Tipe Pekerjaan</div>
+                                        <div>${this.formatJobType(job.job_type)}</div>
                                     </div>
-                                    ` : ''}
-
-                                    <div>
-                                        <h6>Kontak</h6>
-                                        <div>
-                                            <i class="fab fa-whatsapp"></i>
-                                            <p>${job.contact_whatsapp || 'Tidak tersedia'}</p>
-                                        </div>
-                                        <div>
-                                            <i class="fas fa-envelope"></i>
-                                            <p>${job.contact_email || 'Tidak tersedia'}</p>
-                                        </div>
-                                    </div>
-
-                                    ${job.application_link ? `
-                                    <div>
-                                        <a href="${job.application_link}" target="_blank" rel="noopener noreferrer">
-                                            Lamar Sekarang <i class="fas fa-external-link-alt"></i>
-                                        </a>
-                                    </div>
-                                    ` : ''}
                                 </div>
-                            </div>
 
-                            <div>
-                                <p>ID Pekerjaan: <span>${job.id}</span></p>
-                                <p>Dibuat: <span>${new Date(job.created_at).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}</span></p>
-                                <p>Diperbarui: <span>${new Date(job.updated_at).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}</span></p>
-                                <p>Status: <span>${job.status || 'Tidak tersedia'}</span></p>
+                                ${job.salary_range ? `
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-money-bill-wave detail-icon"></i>
+                                        <div>
+                                            <div class="job-detail-label">Gaji</div>
+                                            <div class="salary-text">${job.salary_range}</div>
+                                        </div>
+                                    </div>
+                                    ` : ''}
                             </div>
                         </div>
+
+                        <div class="job-detail-section">
+                            <h5>Deskripsi Pekerjaan</h5>
+                            <p>${job.description || 'Deskripsi tidak tersedia'}</p>
+                        </div>
+
+                        ${job.requirements ? `
+                            <div class="job-detail-section">
+                                <h5>Persyaratan</h5>
+                                ${this.formatRequirements(job.requirements)}
+                            </div>
+                            ` : ''}
+
+                        <div class="job-detail-section">
+                            <h5>Kontak</h5>
+                            ${this.isAuthenticated ? `
+                                <div class="d-flex flex-wrap gap-4">
+                                    ${job.contact_whatsapp ? `
+                                <div class="d-flex align-items-center">
+                                    <i class="fab fa-whatsapp detail-icon"></i>
+                                    <div>
+                                        <div class="job-detail-label">WhatsApp</div>
+                                        <a href="https://wa.me/${this.formatWhatsAppNumber(job.contact_whatsapp)}"
+                                        class="text-decoration-none"
+                                        target="_blank">
+                                            ${job.contact_whatsapp}
+                                        </a>
+                                    </div>
+                                </div>
+                                ` : ''}
+
+                                    ${job.contact_email ? `
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-envelope detail-icon"></i>
+                                    <div>
+                                        <div class="job-detail-label">Email</div>
+                                        <a href="mailto:${job.contact_email}"
+                                        class="text-decoration-none">
+                                            ${job.contact_email}
+                                        </a>
+                                    </div>
+                                </div>
+                                ` : ''}
+                                </div>
+                                ` : `
+                                <div class="alert alert-info mt-3">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Silakan <a href="/login" class="alert-link">login</a> untuk melihat informasi kontak perusahaan
+                                </div>
+                                `}
+                        </div>
+
+                        ${job.application_link ? `
+                            <div class="job-detail-section">
+                                ${this.isAuthenticated ? `
+                            <a href="${job.application_link}" class="btn btn-primary" target="_blank">
+                                Lamar Sekarang <i class="fas fa-external-link-alt ms-2"></i>
+                            </a>
+                            ` : `
+                            <button class="btn btn-primary" disabled>
+                                Lamar Sekarang <i class="fas fa-external-link-alt ms-2"></i>
+                            </button>
+                            <p class="text-muted small mt-2">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Silakan <a href="/login">login</a> untuk mengakses link lamaran
+                            </p>
+                            `}
+                            </div>
+                            ` : ''}
                     `;
 
+                    document.getElementById('jobDetailContent').innerHTML = jobDetailsHTML;
 
                     const modal = new bootstrap.Modal(document.getElementById('jobDetailModal'));
                     modal.show();
 
                 } catch (error) {
                     console.error('Error loading job details:', error);
-                    alert('Gagal memuat detail pekerjaan');
+                    document.getElementById('jobDetailContent').innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            Gagal memuat detail pekerjaan: ${error.message || 'Silakan coba lagi nanti'}
+                        </div>
+                    `;
+                    const modal = new bootstrap.Modal(document.getElementById('jobDetailModal'));
+                    modal.show();
                 }
             }
 
             formatRequirements(requirementsText) {
                 if (!requirementsText) {
-                    return 'Tidak tersedia';
+                    return '<p>Tidak tersedia</p>';
                 }
+
+                // Split requirements by new lines or periods
                 const items = requirementsText.split(/[\n.]/).filter(item => item.trim() !== '');
 
                 if (items.length > 0) {
-                    return `<ul class="list-disc pl-5 space-y-1">${items.map(item => `<li class="text-gray-700">${item.trim()}</li>`).join('')}</ul>`;
+                    return `<ul class="list-disc pl-4">${items.map(item => `<li>${item.trim()}</li>`).join('')}</ul>`;
                 }
-                return 'Tidak tersedia';
+                return '<p>Tidak tersedia</p>';
+            }
+
+            formatWhatsAppNumber(number) {
+                // Hapus semua karakter non-digit
+                const cleaned = number.replace(/\D/g, '');
+
+                // Jika nomor sudah diawali dengan kode negara (62 untuk Indonesia), return langsung
+                if (cleaned.startsWith('62')) {
+                    return cleaned;
+                }
+
+                // Jika nomor diawali dengan 0, ganti dengan 62
+                if (cleaned.startsWith('0')) {
+                    return '62' + cleaned.substring(1);
+                }
+
+                // Default return nomor yang sudah dibersihkan
+                return cleaned;
             }
 
             formatJobType(jobType) {
@@ -581,7 +763,7 @@
                 const container = document.getElementById('jobResults');
                 container.innerHTML = `
                     <div class="alert alert-danger" role="alert">
-                        <i class="fas fa-exclamation-triangle"></i> ${message}
+                        <i class="fas fa-exclamation-triangle me-2"></i> ${message}
                     </div>
                 `;
             }

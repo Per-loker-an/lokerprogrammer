@@ -75,6 +75,7 @@ class RegisterController extends Controller
                 'kecamatan' => 'required|string|max:255',
                 'address' => 'required|string|max:255',
                 'postal_code' => 'required|string|max:20',
+                'company_name' => 'required|string|max:255',
             ]);
 
             $user = User::create([
@@ -109,24 +110,5 @@ class RegisterController extends Controller
                 'message' => 'Registration failed. Please try again later.'
             ], 500);
         }
-    }
-
-    public function resendOtp(Request $request): JsonResponse
-    {
-        $request->validate([
-            'email' => 'required|email|exists:users,email'
-        ]);
-
-        $user = User::where('email', $request->email)->first();
-
-        if ($user && $this->otpService->sendOtp('email',$user)) {
-            return response()->json([
-                'message' => 'OTP resent successfully. Please check your email.'
-            ], 200);
-        }
-
-        return response()->json([
-            'message' => 'Failed to resend OTP. Please try again later.'
-        ], 500);
     }
 }

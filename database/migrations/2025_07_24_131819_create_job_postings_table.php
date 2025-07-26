@@ -23,6 +23,7 @@ return new class extends Migration
             $table->enum('status', ['open', 'closed'])->default('open');
             $table->string('location')->nullable();
             $table->enum('job_type', ['full_time','part_time','contract','internship','freelance'])->nullable();
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }
