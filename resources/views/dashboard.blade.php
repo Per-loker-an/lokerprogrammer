@@ -353,7 +353,7 @@
                     try {
                         const token = localStorage.getItem('auth_token');
                         if (!token) {
-                            window.location.href = '/login';
+                            window.location.href = '/';
                             return;
                         }
 
@@ -366,8 +366,7 @@
 
                         if (!response.ok) {
                             if (response.status === 401 || response.status === 403) {
-                                localStorage.removeItem('auth_token');
-                                window.location.href = '/login';
+                                window.location.href = '/';
                                 return;
                             }
                             throw new Error('Failed to load user profile');
@@ -380,7 +379,7 @@
                         console.error('Error loading user:', error);
                         this.showMessage('Failed to load user profile', 'error');
                         localStorage.removeItem('auth_token');
-                        window.location.href = '/login';
+                        window.location.href = '/';
                     }
                 },
 
@@ -388,7 +387,7 @@
                     try {
                         const token = localStorage.getItem('auth_token');
                         if (!token) {
-                            window.location.href = '/login';
+                            window.location.href = '/';
                             return;
                         }
 
@@ -401,8 +400,7 @@
 
                         if (!response.ok) {
                             if (response.status === 401 || response.status === 403) {
-                                localStorage.removeItem('auth_token');
-                                window.location.href = '/login';
+                                window.location.href = '/';
                                 return;
                             }
                             throw new Error('Failed to load jobs');
@@ -421,7 +419,7 @@
                     try {
                         const token = localStorage.getItem('auth_token');
                         if (!token) {
-                            window.location.href = '/login';
+                            window.location.href = '/';
                             return;
                         }
 
@@ -448,8 +446,7 @@
                             this.loadJobs();
                         } else {
                             if (response.status === 401 || response.status === 403) {
-                                localStorage.removeItem('auth_token');
-                                window.location.href = '/login';
+                                window.location.href = '/';
                                 return;
                             }
                             throw new Error(data.message || 'Failed to save job');
@@ -474,7 +471,7 @@
                     try {
                         const token = localStorage.getItem('auth_token');
                         if (!token) {
-                            window.location.href = '/login';
+                            window.location.href = '/';
                             return;
                         }
 
@@ -493,8 +490,7 @@
                             this.loadJobs();
                         } else {
                             if (response.status === 401 || response.status === 403) {
-                                localStorage.removeItem('auth_token');
-                                window.location.href = '/login';
+                                window.location.href = '/';
                                 return;
                             }
                             throw new Error('Failed to update job status');
@@ -511,7 +507,7 @@
                     try {
                         const token = localStorage.getItem('auth_token');
                         if (!token) {
-                            window.location.href = '/login';
+                            window.location.href = '/';
                             return;
                         }
 
@@ -529,8 +525,7 @@
                             this.loadJobs();
                         } else {
                             if (response.status === 401 || response.status === 403) {
-                                localStorage.removeItem('auth_token');
-                                window.location.href = '/login';
+                                window.location.href = '/';
                                 return;
                             }
                             throw new Error('Failed to delete job');
@@ -583,7 +578,7 @@
                 });
                 if (response.ok) {
                     localStorage.removeItem('token');
-                    window.location.href = '/login';
+                    window.location.href = '/';
                 } else {
                     console.warn('Logout API returned non-OK status:', response.status);
                 }
