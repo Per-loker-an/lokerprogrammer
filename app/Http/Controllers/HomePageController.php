@@ -20,7 +20,7 @@ class HomePageController extends Controller
         $data = JobPosting::with(['company:id,company_name'])
             ->where('status', 'open')
             ->orderBy('created_at', 'desc')
-            ->select(['title', 'company_profile_id', 'salary_range', 'location', 'job_type'])
+            ->select(['id', 'title', 'company_profile_id', 'salary_range', 'location', 'job_type'])
             ->when(isset($validated['search']), function ($query) use ($validated) {
                 $query->where('title', 'like', '%' . $validated['search'] . '%')
                     ->orWhereHas('company', function ($q) use ($validated) {
