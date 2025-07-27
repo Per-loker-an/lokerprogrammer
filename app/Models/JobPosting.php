@@ -21,7 +21,8 @@ class JobPosting extends Model
         'job_type',
         'description',
         'location',
-        'application_link'
+        'application_link',
+        'category',
     ];
 
     public function company()

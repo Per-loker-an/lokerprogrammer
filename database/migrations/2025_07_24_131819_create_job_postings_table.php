@@ -24,6 +24,7 @@ return new class extends Migration
             $table->string('location')->nullable();
             $table->enum('job_type', ['full_time','part_time','contract','internship','freelance'])->nullable();
             $table->text('description')->nullable();
+            $table->enum('category', ['frontend', 'backend', 'fullstack', 'mobile', 'devops', 'other'])->nullable();
             $table->timestamps();
         });
     }

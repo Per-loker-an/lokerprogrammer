@@ -40,7 +40,7 @@
         /* Hero Section dengan Visual Hierarchy */
         .hero-section {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-            min-height: 80vh;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             position: relative;
@@ -84,7 +84,7 @@
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(20px);
             border-radius: 20px;
-            padding: 2rem;
+            padding: 1.5rem;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
@@ -723,19 +723,14 @@
                                 <div class="search-input-group">
                                     <i class="fas fa-search search-icon"></i>
                                     <input type="text" class="form-control" name="search"
-                                           placeholder="Job title, skills, atau company..." id="searchInput">
+                                           placeholder="Job title, atau company..." id="searchInput">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="search-input-group">
                                     <i class="fas fa-map-marker-alt search-icon"></i>
-                                    <select class="form-select" name="location" id="locationInput">
-                                        <option value="">Semua Lokasi</option>
-                                        <option value="Jakarta">Jakarta</option>
-                                        <option value="Bandung">Bandung</option>
-                                        <option value="Surabaya">Surabaya</option>
-                                        <option value="Remote">Remote</option>
-                                    </select>
+                                    <input type="text" class="form-control" name="location" placeholder="Yogyakarta, Bandung, dll..."
+                                            id="locationInput">
                                 </div>
                             </div>
                             <div class="col-md-3">
@@ -775,7 +770,7 @@
                         </div>
 
                         <div class="text-center mt-3">
-                            <button type="button" class="btn btn-link text-white" id="toggleAdvanced">
+                            <button type="button" class="btn btn-link text-black" id="toggleAdvanced">
                                 <i class="fas fa-sliders-h me-2"></i>Advanced Filters
                                 <i class="fas fa-chevron-down ms-2" id="advancedIcon"></i>
                             </button>
@@ -839,7 +834,7 @@
             </div>
 
             <div class="category-grid">
-                <div class="category-card active" data-category="all">
+                <div class="category-card active" data-category="">
                     <div class="category-icon">💼</div>
                     <div class="category-name">Semua Job</div>
                     <div class="category-count">156 jobs</div>
@@ -881,7 +876,7 @@
                     <h2 class="section-title">Featured Jobs</h2>
                     <p class="section-subtitle">Lowongan kerja terbaru dari perusahaan teknologi terpercaya</p>
                 </div>
-                <div class="d-flex gap-2">
+                {{-- <div class="d-flex gap-2">
                     <button class="filter-btn" id="filterToggle">
                         <i class="fas fa-filter me-2"></i>Filter
                     </button>
@@ -895,7 +890,7 @@
                             <li><a class="dropdown-item" href="#" data-sort="salary">Gaji Tertinggi</a></li>
                         </ul>
                     </div>
-                </div>
+                </div> --}}
             </div>
 
             <!-- Loading Spinner -->
@@ -1085,7 +1080,7 @@
             constructor() {
                 this.currentPage = 1;
                 this.currentFilters = {};
-                this.selectedCategory = 'all';
+                this.selectedCategory = '';
                 this.isAuthenticated = this.checkAuthStatus();
                 this.userProfile = null;
                 this.init();
@@ -1263,7 +1258,13 @@
                         ...this.currentFilters
                     });
 
-                    const response = await fetch(`/api/v1/homepage?${params}`);
+                    const response = await fetch(`/api/v1/homepage?${params}`, {
+                        headers: {
+                            'Authorization': 'Bearer ' + (localStorage.getItem('auth_token') || ''),
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                        }
+                    });
                     const data = await response.json();
 
                     this.renderJobs(data.data, append);
@@ -1280,7 +1281,12 @@
 
             async loadCompanies() {
                 try {
-                    const response = await fetch('/api/v1/companies');
+                    const response = await fetch('/api/v1/companies', {
+                    headers: {
+                            'Authorization': 'Bearer ' + (localStorage.getItem('auth_token') || ''),
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                        }});
                     const companies = await response.json();
                     this.renderCompanies(companies.data || companies);
                 } catch (error) {
@@ -1396,6 +1402,12 @@
                 });
             }
 
+            loadCompanyJobs(id) {
+                this.currentFilters = {}
+                this.currentFilters['company_id'] = id
+                this.loadJobs(1)
+            }
+
             renderCompanies(companies) {
                 const container = document.getElementById('companiesGrid');
                 if (!companies || companies.length === 0) return;
@@ -1411,7 +1423,7 @@
                                 ${company.verified ? '<i class="fas fa-check-circle text-success"></i>' : ''}
                             </div>
                             <p class="text-muted mb-3">${company.jobs_count || company.jobs || 0} open positions</p>
-                            <button class="btn btn-outline-primary w-100">
+                            <button class="btn btn-outline-primary w-100 view-jobs-btn" data-company-id="${company.id}">
                                 <i class="fas fa-eye me-2"></i>View Jobs
                             </button>
                         </div>
@@ -1419,11 +1431,25 @@
                 `).join('');
 
                 container.innerHTML = companiesHTML;
+
+                container.querySelectorAll('.view-jobs-btn').forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        // 'this' inside an arrow function refers to the class instance (JobSearch).
+                        const companyId = event.currentTarget.dataset.companyId;
+                        this.loadCompanyJobs(companyId);
+                    });
+                });
             }
 
             async showJobDetails(id) {
                 try {
-                    const response = await fetch(`/api/v1/homepage/${id}`);
+                    const response = await fetch(`/api/v1/homepage/${id}`, {
+                        headers: {
+                            'Authorization': 'Bearer ' + (localStorage.getItem('auth_token') || ''),
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                        }
+                    });
                     if (!response.ok) throw new Error('Job not found');
 
                     const job = await response.json();
@@ -1585,12 +1611,12 @@
                     input.value = '';
                 });
                 this.currentFilters = {};
-                this.selectedCategory = 'all';
+                this.selectedCategory = '';
 
                 // Reset category selection
                 document.querySelectorAll('.category-card').forEach(card => {
                     card.classList.remove('active');
-                    if (card.dataset.category === 'all') {
+                    if (card.dataset.category === '') {
                         card.classList.add('active');
                     }
                 });

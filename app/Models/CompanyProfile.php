@@ -12,7 +12,8 @@ class CompanyProfile extends Model
 
     protected $fillable = [
         'user_id',
-        'company_name'
+        'company_name',
+        'verified',
     ];
 
     public function user()
@@ -20,7 +21,7 @@ class CompanyProfile extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function jobPostings()
+    public function jobs()
     {
         return $this->hasMany(JobPosting::class);
     }
