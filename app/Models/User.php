@@ -22,14 +22,17 @@ class User extends Authenticatable implements MustVerifyEmail
         'name',
         'email',
         'password',
-        'phone',
         'role',
+        'phone',
         'provinsi',
         'kabupaten',
         'kecamatan',
         'address',
         'postal_code',
         'avatar',
+        'is_suspended',
+        'suspended_at',
+        'suspension_reason',
     ];
 
     public function getRoleAttribute(): string
@@ -68,5 +71,54 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_suspended', false);
+    }
+
+    public function scopeSuspended($query)
+    {
+        return $query->where('is_suspended', true);
+    }
+
+    public function scopeByRole($query, $role)
+    {
+        return $query->where('role', $role);
+    }
+
+    // Admin methods
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isCompany()
+    {
+        return $this->role === 'company';
+    }
+
+    public function isProgrammer()
+    {
+        return $this->role === 'programmer';
+    }
+
+    public function suspend($reason = null)
+    {
+        $this->update([
+            'is_suspended' => true,
+            'suspended_at' => now(),
+            'suspension_reason' => $reason,
+        ]);
+    }
+
+    public function reactivate()
+    {
+        $this->update([
+            'is_suspended' => false,
+            'suspended_at' => null,
+            'suspension_reason' => null,
+        ]);
     }
 }

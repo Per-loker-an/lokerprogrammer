@@ -26,11 +26,6 @@ class RegisterController extends Controller
                 'email' => 'required|string|email|max:255|unique:users,email',
                 'password' => 'required|string|min:8',
                 'password_confirmation' => 'required|string|min:8|same:password',
-                'provinsi' => 'required|string|max:255',
-                'kabupaten' => 'required|string|max:255',
-                'kecamatan' => 'required|string|max:255',
-                'address' => 'required|string|max:255',
-                'postal_code' => 'required|string|max:20'
             ]);
 
             $user = User::create([
@@ -38,14 +33,9 @@ class RegisterController extends Controller
                 'email' => $validate['email'],
                 'password' => Hash::make($validate['password']),
                 'role' => 'employee',
-                'provinsi' => $validate['provinsi'],
-                'kabupaten' => $validate['kabupaten'],
-                'kecamatan' => $validate['kecamatan'],
-                'address' => $validate['address'],
-                'postal_code' => $validate['postal_code'],
             ]);
 
-            if ($this->otpService->sendOtp('email',$user)) {
+            if ($this->otpService->sendOtp('email', $user)) {
                 return response()->json([
                     'message' => 'Registration successful. Please check your email for the OTP.',
                 ], 200);
@@ -70,11 +60,6 @@ class RegisterController extends Controller
                 'email' => 'required|string|email|max:255|unique:users,email',
                 'password' => 'required|string|min:8',
                 'password_confirmation' => 'required|string|min:8|same:password',
-                'provinsi' => 'required|string|max:255',
-                'kabupaten' => 'required|string|max:255',
-                'kecamatan' => 'required|string|max:255',
-                'address' => 'required|string|max:255',
-                'postal_code' => 'required|string|max:20',
                 'company_name' => 'required|string|max:255',
             ]);
 
@@ -83,11 +68,6 @@ class RegisterController extends Controller
                 'email' => $validate['email'],
                 'password' => Hash::make($validate['password']),
                 'role' => 'company',
-                'provinsi' => $validate['provinsi'],
-                'kabupaten' => $validate['kabupaten'],
-                'kecamatan' => $validate['kecamatan'],
-                'address' => $validate['address'],
-                'postal_code' => $validate['postal_code'],
             ]);
 
 
@@ -95,7 +75,7 @@ class RegisterController extends Controller
                 'company_name' => $validate['company_name'],
             ]);
 
-            if ($this->otpService->sendOtp('email',$user)) {
+            if ($this->otpService->sendOtp('email', $user)) {
                 return response()->json([
                     'message' => 'Registration successful. Please check your email for the OTP.',
                 ], 200);

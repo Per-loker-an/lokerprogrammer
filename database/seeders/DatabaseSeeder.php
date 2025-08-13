@@ -17,5 +17,6 @@ class DatabaseSeeder extends Seeder
     {
         User::factory(10)->create();
         JobPosting::factory()->count(30)->create();
+        $this->call([AdminUserSeeder::class]);
     }
 }

@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('kecamatan')->nullable();
             $table->string('address')->nullable();
             $table->string('postal_code')->nullable();
-            $table->enum('role', ['employee', 'company'])->default('employee');
+            $table->enum('role', ['employee', 'company', 'admin'])->default('employee');
             $table->rememberToken();
             $table->timestamps();
         });

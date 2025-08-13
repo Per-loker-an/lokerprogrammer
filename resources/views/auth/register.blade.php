@@ -7,34 +7,154 @@
     <title>Registration - {{ config('app.name') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #ff6600 100%);
+            min-height: 100vh;
+            color: #1A1A1A;
+        }
+
+        .custom-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E5E5;
+            box-shadow: 0 10px 25px rgba(26, 26, 26, 0.1);
+        }
+
+        .custom-input, .custom-textarea {
+            background-color: #FFFFFF;
+            border-color: #E5E5E5;
+            color: #1A1A1A;
+        }
+
+        .custom-input:focus, .custom-textarea:focus {
+            border-color: #ff6600;
+            box-shadow: 0 0 0 0.2rem rgba(255, 102, 0, 0.25);
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+        }
+
+        .custom-input::placeholder, .custom-textarea::placeholder {
+            color: #666666;
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #ff6600 0%, #ff8533 100%);
+            border: none;
+        }
+
+        .btn-orange:hover {
+            background: linear-gradient(135deg, #e55a00 0%, #ff6600 100%);
+        }
+
+        .btn-orange:focus {
+            box-shadow: 0 0 0 0.2rem rgba(255, 102, 0, 0.25);
+        }
+
+        .registration-type-btn {
+            transition: all 0.3s ease;
+        }
+
+        .registration-type-btn.active {
+            background: linear-gradient(135deg, #ff6600 0%, #ff8533 100%);
+            border-color: #ff6600;
+            color: white;
+        }
+
+        .registration-type-btn.active .text-gray-600 {
+            color: white !important;
+        }
+
+        .registration-type-btn.active .text-gray-500 {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        .registration-type-btn.inactive {
+            background-color: #FFFFFF;
+            border-color: #E5E5E5;
+            color: #1A1A1A;
+        }
+
+        .registration-type-btn.inactive:hover {
+            background-color: #F5F5F5;
+            border-color: #D5D5D5;
+        }
+
+        .alert-success {
+            background-color: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.3);
+            color: #16a34a;
+        }
+
+        .alert-error {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #dc2626;
+        }
+
+        .text-custom {
+            color: #666666;
+        }
+
+        .text-custom-muted {
+            color: #999999;
+        }
+
+        .btn-custom-secondary {
+            background-color: #FFFFFF;
+            border-color: #E5E5E5;
+            color: #1A1A1A;
+        }
+
+        .btn-custom-secondary:hover {
+            background-color: #F5F5F5;
+            border-color: #D5D5D5;
+            color: #1A1A1A;
+        }
+
+        .text-orange {
+            color: #ff6600;
+        }
+
+        .text-primary {
+            color: #1A1A1A;
+        }
+
+        .text-secondary {
+            color: #666666;
+        }
+
+        .divider-line {
+            border-color: #E5E5E5;
+        }
+    </style>
 </head>
-<body class="bg-gray-50 min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+<body class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-md mx-auto space-y-8">
         <div>
-            <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+            <h2 class="mt-6 text-center text-3xl font-extrabold text-primary">
                 Create your account
             </h2>
-            <p class="mt-2 text-center text-sm text-gray-600">
+            <p class="mt-2 text-center text-sm text-secondary">
                 Choose your registration type
             </p>
         </div>
 
         <!-- Registration Type Selection -->
-        <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+        <div class="custom-card py-8 px-4 shadow sm:rounded-lg sm:px-10">
             <div class="space-y-4 mb-6">
                 <div class="flex space-x-4">
                     <label class="flex-1">
                         <input type="radio" name="registration_type" value="employee" class="sr-only" checked>
-                        <div class="registration-type-btn cursor-pointer border-2 border-blue-500 bg-blue-50 rounded-lg p-4 text-center transition-all hover:bg-blue-100">
-                            <div class="text-blue-600 font-semibold">Employee</div>
-                            <div class="text-sm text-blue-500 mt-1">Register as an employee</div>
+                        <div class="registration-type-btn active cursor-pointer border-2 rounded-lg p-4 text-center transition-all">
+                            <div class="font-semibold">Employee</div>
+                            <div class="text-sm mt-1">Register as an employee</div>
                         </div>
                     </label>
                     <label class="flex-1">
                         <input type="radio" name="registration_type" value="company" class="sr-only">
-                        <div class="registration-type-btn cursor-pointer border-2 border-gray-300 bg-white rounded-lg p-4 text-center transition-all hover:bg-gray-50">
-                            <div class="text-gray-600 font-semibold">Company</div>
-                            <div class="text-sm text-gray-500 mt-1">Register as a company</div>
+                        <div class="registration-type-btn inactive cursor-pointer border-2 rounded-lg p-4 text-center transition-all">
+                            <div class="font-semibold">Company</div>
+                            <div class="text-sm mt-1">Register as a company</div>
                         </div>
                     </label>
                 </div>
@@ -49,59 +169,59 @@
 
                 <!-- Name Field -->
                 <div>
-                    <label for="name" class="block text-sm font-medium text-gray-700">
+                    <label for="name" class="block text-sm font-medium text-primary">
                         Full Name
                     </label>
                     <div class="mt-1">
                         <input id="name" name="name" type="text" required
-                               class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                               class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                placeholder="Enter your full name">
                     </div>
                 </div>
 
                 <!-- Company Name Field (Hidden by default) -->
                 <div id="companyNameField" class="hidden">
-                    <label for="company_name" class="block text-sm font-medium text-gray-700">
+                    <label for="company_name" class="block text-sm font-medium text-primary">
                         Company Name
                     </label>
                     <div class="mt-1">
                         <input id="company_name" name="company_name" type="text"
-                               class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                               class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                placeholder="Enter your company name">
                     </div>
                 </div>
 
                 <!-- Email Field -->
                 <div>
-                    <label for="email" class="block text-sm font-medium text-gray-700">
+                    <label for="email" class="block text-sm font-medium text-primary">
                         Email Address
                     </label>
                     <div class="mt-1">
                         <input id="email" name="email" type="email" required
-                               class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                               class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                placeholder="Enter your email">
                     </div>
                 </div>
 
                 <!-- Password Fields -->
                 <div>
-                    <label for="password" class="block text-sm font-medium text-gray-700">
+                    <label for="password" class="block text-sm font-medium text-primary">
                         Password
                     </label>
                     <div class="mt-1">
                         <input id="password" name="password" type="password" required
-                               class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                               class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                placeholder="Enter your password">
                     </div>
                 </div>
 
                 <div>
-                    <label for="password_confirmation" class="block text-sm font-medium text-gray-700">
+                    <label for="password_confirmation" class="block text-sm font-medium text-primary">
                         Confirm Password
                     </label>
                     <div class="mt-1">
                         <input id="password_confirmation" name="password_confirmation" type="password" required
-                               class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                               class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                placeholder="Confirm your password">
                     </div>
                 </div>
@@ -109,23 +229,23 @@
                 <!-- Address Fields -->
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                        <label for="provinsi" class="block text-sm font-medium text-gray-700">
+                        <label for="provinsi" class="block text-sm font-medium text-primary">
                             Provinsi
                         </label>
                         <div class="mt-1">
                             <input id="provinsi" name="provinsi" type="text" required
-                                   class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                   class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                    placeholder="Provinsi">
                         </div>
                     </div>
 
                     <div>
-                        <label for="kabupaten" class="block text-sm font-medium text-gray-700">
+                        <label for="kabupaten" class="block text-sm font-medium text-primary">
                             Kabupaten
                         </label>
                         <div class="mt-1">
                             <input id="kabupaten" name="kabupaten" type="text" required
-                                   class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                   class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                    placeholder="Kabupaten">
                         </div>
                     </div>
@@ -133,35 +253,35 @@
 
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                        <label for="kecamatan" class="block text-sm font-medium text-gray-700">
+                        <label for="kecamatan" class="block text-sm font-medium text-primary">
                             Kecamatan
                         </label>
                         <div class="mt-1">
                             <input id="kecamatan" name="kecamatan" type="text" required
-                                   class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                   class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                    placeholder="Kecamatan">
                         </div>
                     </div>
 
                     <div>
-                        <label for="postal_code" class="block text-sm font-medium text-gray-700">
+                        <label for="postal_code" class="block text-sm font-medium text-primary">
                             Postal Code
                         </label>
                         <div class="mt-1">
                             <input id="postal_code" name="postal_code" type="text" required
-                                   class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                   class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                    placeholder="Postal Code">
                         </div>
                     </div>
                 </div>
 
                 <div>
-                    <label for="address" class="block text-sm font-medium text-gray-700">
+                    <label for="address" class="block text-sm font-medium text-primary">
                         Address
                     </label>
                     <div class="mt-1">
                         <textarea id="address" name="address" rows="3" required
-                                  class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                  class="custom-textarea appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                   placeholder="Enter your full address"></textarea>
                     </div>
                 </div>
@@ -169,7 +289,7 @@
                 <!-- Submit Button -->
                 <div>
                     <button type="submit" id="submitBtn"
-                            class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed">
+                            class="btn-orange group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed">
                         <span id="btnText">Register as Employee</span>
                         <span id="btnLoader" class="hidden ml-2">
                             <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -184,15 +304,15 @@
             <div class="mt-6">
                 <div class="relative">
                     <div class="absolute inset-0 flex items-center">
-                        <div class="w-full border-t border-gray-300"></div>
+                        <div class="w-full border-t divider-line"></div>
                     </div>
                     <div class="relative flex justify-center text-sm">
-                        <span class="px-2 bg-white text-gray-500">Already have an account?</span>
+                        <span class="px-2 bg-white text-secondary">Already have an account?</span>
                     </div>
                 </div>
 
                 <div class="mt-6">
-                    <a href="{{ route('login') }}" class="w-full flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    <a href="{{ route('login') }}" class="btn-custom-secondary w-full flex justify-center py-2 px-4 border rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500">
                         Sign in instead
                     </a>
                 </div>
@@ -210,19 +330,11 @@
                 const btnText = $('#btnText');
 
                 // Update UI based on selection
-                $('.registration-type-btn').removeClass('border-blue-500 bg-blue-50').addClass('border-gray-300 bg-white');
-                $('.registration-type-btn .text-blue-600').removeClass('text-blue-600').addClass('text-gray-600');
-                $('.registration-type-btn .text-blue-500').removeClass('text-blue-500').addClass('text-gray-500');
+                $('.registration-type-btn').removeClass('active').addClass('inactive');
 
                 $(this).parent().find('.registration-type-btn')
-                    .removeClass('border-gray-300 bg-white')
-                    .addClass('border-blue-500 bg-blue-50');
-                $(this).parent().find('.registration-type-btn div:first-child')
-                    .removeClass('text-gray-600')
-                    .addClass('text-blue-600');
-                $(this).parent().find('.registration-type-btn div:last-child')
-                    .removeClass('text-gray-500')
-                    .addClass('text-blue-500');
+                    .removeClass('inactive')
+                    .addClass('active');
 
                 // Update form based on selection
                 if (selectedType === 'company') {
@@ -292,15 +404,15 @@
                         }
 
                         alertContainer.html(`
-                            <div class="bg-red-50 border border-red-200 rounded-md p-4">
+                            <div class="alert-error border rounded-md p-4">
                                 <div class="flex">
                                     <div class="flex-shrink-0">
-                                        <svg class="h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                        <svg class="h-5 w-5 text-red-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
                                         </svg>
                                     </div>
                                     <div class="ml-3">
-                                        <p class="text-sm font-medium text-red-800">
+                                        <p class="text-sm font-medium text-red-700">
                                             ${errorMessage}
                                         </p>
                                         ${errorDetails}

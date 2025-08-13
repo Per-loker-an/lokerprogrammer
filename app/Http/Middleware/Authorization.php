@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Auth;
 
@@ -27,7 +28,7 @@ class Authorization
 
             return $next($request);
         } catch (\Exception $e) {
-            Log::error('Authorization error: ' . $e->getMessage());
+            Log::error('Authorization error: ', [$e->getMessage()]);
             return $next($request);
         }
     }
