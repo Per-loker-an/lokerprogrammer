@@ -31,15 +31,17 @@ class JobPostingFactory extends Factory
             'contact_whatsapp' => $this->faker->phoneNumber(),
             'contact_email' => $this->faker->unique->safeEmail(),
             'application_link' => $this->faker->boolean(70) ? $this->faker->url() : null,
-            'status' => $this->faker->randomElement(['open', 'closed']),
+            'status' => $this->faker->randomElement(['open', 'closed', 'open']),
             'location' => $this->faker->city(),
+            'description' => $this->faker->paragraphs(2, true),
             'job_type' => $this->faker->randomElement([
                 'full_time',
                 'part_time',
                 'contract',
                 'freelance',
                 'internship'
-            ])
+            ]),
+            'category' => $this->faker->randomElement(['frontend', 'backend', 'fullstack', 'mobile', 'devops'])
         ];
     }
 

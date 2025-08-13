@@ -20,6 +20,7 @@ class CompanyProfileFactory extends Factory
         return [
             'user_id' => User::factory()->state(['role' => 'company']),
             'company_name' => $this->faker->company(),
+            'verified' => $this->faker->boolean(),
         ];
     }
 }

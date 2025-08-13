@@ -37,10 +37,10 @@ class RegisterController extends Controller
                 'name' => $validate['name'],
                 'email' => $validate['email'],
                 'password' => Hash::make($validate['password']),
-                'role' => 'employee'
+                'role' => 'employee',
             ]);
 
-            if ($this->otpService->sendOtp('email',$user)) {
+            if ($this->otpService->sendOtp('email', $user)) {
                 return response()->json([
                     'message' => 'Registration successful. Please check your email for the OTP.',
                 ], 200);
@@ -77,14 +77,15 @@ class RegisterController extends Controller
                 'name' => $validate['name'],
                 'email' => $validate['email'],
                 'password' => Hash::make($validate['password']),
-                'role' => 'company'
+                'role' => 'company',
             ]);
+
 
             $user->companyProfile()->create([
                 'company_name' => $validate['company_name'],
             ]);
 
-            if ($this->otpService->sendOtp('email',$user)) {
+            if ($this->otpService->sendOtp('email', $user)) {
                 return response()->json([
                     'message' => 'Registration successful. Please check your email for the OTP.',
                 ], 200);
@@ -99,24 +100,5 @@ class RegisterController extends Controller
                 'message' => 'Registration failed. Please try again later.'
             ], 500);
         }
-    }
-
-    public function resendOtp(Request $request): JsonResponse
-    {
-        $request->validate([
-            'email' => 'required|email|exists:users,email'
-        ]);
-
-        $user = User::where('email', $request->email)->first();
-
-        if ($user && $this->otpService->sendOtp('email',$user)) {
-            return response()->json([
-                'message' => 'OTP resent successfully. Please check your email.'
-            ], 200);
-        }
-
-        return response()->json([
-            'message' => 'Failed to resend OTP. Please try again later.'
-        ], 500);
     }
 }
