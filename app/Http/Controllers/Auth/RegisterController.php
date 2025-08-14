@@ -28,7 +28,7 @@ class RegisterController extends Controller
                 'password_confirmation' => 'required|string|min:8|same:password',
                 'provinsi' => 'required|string|max:255',
                 'kabupaten' => 'required|string|max:255',
-                'kecamatan' => 'requried|string|max:255',
+                'kecamatan' => 'required|string|max:255',
                 'address' => 'required|string|max:255',
                 'postal_code' => 'required|string|max:255',
             ]);
@@ -38,6 +38,11 @@ class RegisterController extends Controller
                 'email' => $validate['email'],
                 'password' => Hash::make($validate['password']),
                 'role' => 'employee',
+                'provinsi' => $validate['provinsi'],
+                'kabupaten' => $validate['kabupaten'],
+                'kecamatan' => $validate['kecamatan'],
+                'address' => $validate['address'],
+                'postal_code' => $validate['postal_code'],
             ]);
 
             if ($this->otpService->sendOtp('email', $user)) {
@@ -68,7 +73,7 @@ class RegisterController extends Controller
                 'company_name' => 'required|string|max:255',
                 'provinsi' => 'required|string|max:255',
                 'kabupaten' => 'required|string|max:255',
-                'kecamatan' => 'requried|string|max:255',
+                'kecamatan' => 'required|string|max:255',
                 'address' => 'required|string|max:255',
                 'postal_code' => 'required|string|max:255',
             ]);
@@ -78,6 +83,11 @@ class RegisterController extends Controller
                 'email' => $validate['email'],
                 'password' => Hash::make($validate['password']),
                 'role' => 'company',
+                'provinsi' => $validate['provinsi'],
+                'kabupaten' => $validate['kabupaten'],
+                'kecamatan' => $validate['kecamatan'],
+                'address' => $validate['address'],
+                'postal_code' => $validate['postal_code'],
             ]);
 
 
