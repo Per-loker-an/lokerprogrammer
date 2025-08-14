@@ -16,11 +16,11 @@ class AdminUserSeeder extends Seeder
     {
         // Create default admin user
         User::updateOrCreate(
-            ['email' => 'admin@example.com'],
+            ['email' => config('app.admin.username')],
             [
                 'name' => 'Super Admin',
-                'email' => 'admin@example.com',
-                'password' => Hash::make('admin123'),
+                'email' => config('app.admin.username'),
+                'password' => Hash::make(config('app.admin.password')),
                 'role' => 'admin',
                 'email_verified_at' => now(),
                 'is_suspended' => false,
@@ -28,95 +28,94 @@ class AdminUserSeeder extends Seeder
         );
 
         // Create additional admin users for testing
-        $admins = [
-            [
-                'name' => 'Admin User 1',
-                'email' => 'admin1@jobplatform.com',
-                'password' => Hash::make('password123'),
-                'role' => 'admin',
-                'email_verified_at' => now(),
-            ],
-            [
-                'name' => 'Admin User 2',
-                'email' => 'admin2@jobplatform.com',
-                'password' => Hash::make('password123'),
-                'role' => 'admin',
-                'email_verified_at' => now(),
-            ]
-        ];
+        // $admins = [
+        //     [
+        //         'name' => 'Admin User 1',
+        //         'email' => 'admin1@jobplatform.com',
+        //         'password' => Hash::make('password123'),
+        //         'role' => 'admin',
+        //         'email_verified_at' => now(),
+        //     ],
+        //     [
+        //         'name' => 'Admin User 2',
+        //         'email' => 'admin2@jobplatform.com',
+        //         'password' => Hash::make('password123'),
+        //         'role' => 'admin',
+        //         'email_verified_at' => now(),
+        //     ]
+        // ];
 
-        foreach ($admins as $admin) {
-            User::updateOrCreate(
-                ['email' => $admin['email']],
-                $admin
-            );
-        }
+        // foreach ($admins as $admin) {
+        //     User::updateOrCreate(
+        //         ['email' => $admin['email']],
+        //         $admin
+        //     );
+        // }
 
-        // Create some sample programmer users for testing
-        $programmers = [
-            [
-                'name' => 'John Developer',
-                'email' => 'john@example.com',
-                'password' => Hash::make('password123'),
-                'role' => 'employee',
-                'email_verified_at' => now(),
-            ],
-            [
-                'name' => 'Jane Coder',
-                'email' => 'jane@example.com',
-                'password' => Hash::make('password123'),
-                'role' => 'employee',
-                'email_verified_at' => now(),
-            ],
-            [
-                'name' => 'Bob Frontend',
-                'email' => 'bob@example.com',
-                'password' => Hash::make('password123'),
-                'role' => 'employee',
-                'email_verified_at' => now(),
-            ]
-        ];
+        // // Create some sample programmer users for testing
+        // $programmers = [
+        //     [
+        //         'name' => 'John Developer',
+        //         'email' => 'john@example.com',
+        //         'password' => Hash::make('password123'),
+        //         'role' => 'employee',
+        //         'email_verified_at' => now(),
+        //     ],
+        //     [
+        //         'name' => 'Jane Coder',
+        //         'email' => 'jane@example.com',
+        //         'password' => Hash::make('password123'),
+        //         'role' => 'employee',
+        //         'email_verified_at' => now(),
+        //     ],
+        //     [
+        //         'name' => 'Bob Frontend',
+        //         'email' => 'bob@example.com',
+        //         'password' => Hash::make('password123'),
+        //         'role' => 'employee',
+        //         'email_verified_at' => now(),
+        //     ]
+        // ];
 
-        foreach ($programmers as $programmer) {
-            User::updateOrCreate(
-                ['email' => $programmer['email']],
-                $programmer
-            );
-        }
+        // foreach ($programmers as $programmer) {
+        //     User::updateOrCreate(
+        //         ['email' => $programmer['email']],
+        //         $programmer
+        //     );
+        // }
 
-        // Create some sample company users for testing
-        $companies = [
-            [
-                'name' => 'Tech Corp Admin',
-                'email' => 'admin@techcorp.com',
-                'password' => Hash::make('password123'),
-                'role' => 'company',
-                'email_verified_at' => now(),
-            ],
-            [
-                'name' => 'StartUp Inc Admin',
-                'email' => 'admin@startup.com',
-                'password' => Hash::make('password123'),
-                'role' => 'company',
-                'email_verified_at' => now(),
-            ],
-            [
-                'name' => 'Digital Agency Admin',
-                'email' => 'admin@digitalagency.com',
-                'password' => Hash::make('password123'),
-                'role' => 'company',
-                'email_verified_at' => now(),
-            ]
-        ];
+        // // Create some sample company users for testing
+        // $companies = [
+        //     [
+        //         'name' => 'Tech Corp Admin',
+        //         'email' => 'admin@techcorp.com',
+        //         'password' => Hash::make('password123'),
+        //         'role' => 'company',
+        //         'email_verified_at' => now(),
+        //     ],
+        //     [
+        //         'name' => 'StartUp Inc Admin',
+        //         'email' => 'admin@startup.com',
+        //         'password' => Hash::make('password123'),
+        //         'role' => 'company',
+        //         'email_verified_at' => now(),
+        //     ],
+        //     [
+        //         'name' => 'Digital Agency Admin',
+        //         'email' => 'admin@digitalagency.com',
+        //         'password' => Hash::make('password123'),
+        //         'role' => 'company',
+        //         'email_verified_at' => now(),
+        //     ]
+        // ];
 
-        foreach ($companies as $company) {
-            User::updateOrCreate(
-                ['email' => $company['email']],
-                $company
-            );
-        }
+        // foreach ($companies as $company) {
+        //     User::updateOrCreate(
+        //         ['email' => $company['email']],
+        //         $company
+        //     );
+        // }
 
         $this->command->info('Admin users created successfully!');
-        $this->command->info('Default admin: admin@example.com / admin123');
     }
 }
