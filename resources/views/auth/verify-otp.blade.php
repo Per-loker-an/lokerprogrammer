@@ -243,7 +243,7 @@
                 };
 
                 $.ajax({
-                    url: '/api/api/v1/verify-otp',
+                    url: '/api/v1/verify-otp',
                     type: 'POST',
                     data: formData,
                     headers: {
@@ -340,7 +340,7 @@
                 alertContainer.empty();
 
                 $.ajax({
-                    url: '/api/api/v1/resend-otp',
+                    url: '/api/v1/resend-otp',
                     type: 'POST',
                     data: { email: email },
                     headers: {
