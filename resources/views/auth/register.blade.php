@@ -24,6 +24,7 @@
             background-color: #FFFFFF;
             border-color: #E5E5E5;
             color: #1A1A1A;
+            transition: all 0.2s ease;
         }
 
         .custom-input:focus, .custom-textarea:focus {
@@ -31,6 +32,16 @@
             box-shadow: 0 0 0 0.2rem rgba(255, 102, 0, 0.25);
             background-color: #FFFFFF;
             color: #1A1A1A;
+        }
+
+        .custom-input.error, .custom-textarea.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 0.2rem rgba(239, 68, 68, 0.25);
+        }
+
+        .custom-input.success, .custom-textarea.success {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 0.2rem rgba(34, 197, 94, 0.25);
         }
 
         .custom-input::placeholder, .custom-textarea::placeholder {
@@ -126,6 +137,49 @@
         .divider-line {
             border-color: #E5E5E5;
         }
+
+        .error-message {
+            font-size: 0.875rem;
+            color: #ef4444;
+            margin-top: 0.25rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .success-message {
+            font-size: 0.875rem;
+            color: #22c55e;
+            margin-top: 0.25rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .validation-icon {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.25rem;
+        }
+
+        .password-strength {
+            margin-top: 0.5rem;
+        }
+
+        .password-strength-bar {
+            height: 4px;
+            background-color: #E5E5E5;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .password-strength-fill {
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .strength-weak { background-color: #ef4444; }
+        .strength-fair { background-color: #f59e0b; }
+        .strength-good { background-color: #10b981; }
+        .strength-strong { background-color: #22c55e; }
     </style>
 </head>
 <body class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
@@ -170,120 +224,113 @@
                 <!-- Name Field -->
                 <div>
                     <label for="name" class="block text-sm font-medium text-primary">
-                        Full Name
+                        Full Name <span class="text-red-500">*</span>
                     </label>
-                    <div class="mt-1">
+                    <div class="mt-1 relative">
                         <input id="name" name="name" type="text" required
-                               class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
+                               class="custom-input appearance-none block w-full px-3 py-2 pr-10 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                placeholder="Enter your full name">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg id="nameSuccessIcon" class="validation-icon text-green-500 hidden" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                            <svg id="nameErrorIcon" class="validation-icon text-red-500 hidden" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
                     </div>
+                    <div id="nameError" class="error-message hidden"></div>
                 </div>
 
                 <!-- Company Name Field (Hidden by default) -->
                 <div id="companyNameField" class="hidden">
                     <label for="company_name" class="block text-sm font-medium text-primary">
-                        Company Name
+                        Company Name <span class="text-red-500">*</span>
                     </label>
-                    <div class="mt-1">
+                    <div class="mt-1 relative">
                         <input id="company_name" name="company_name" type="text"
-                               class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
+                               class="custom-input appearance-none block w-full px-3 py-2 pr-10 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                placeholder="Enter your company name">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg id="companyNameSuccessIcon" class="validation-icon text-green-500 hidden" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                            <svg id="companyNameErrorIcon" class="validation-icon text-red-500 hidden" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
                     </div>
+                    <div id="companyNameError" class="error-message hidden"></div>
                 </div>
 
                 <!-- Email Field -->
                 <div>
                     <label for="email" class="block text-sm font-medium text-primary">
-                        Email Address
+                        Email Address <span class="text-red-500">*</span>
                     </label>
-                    <div class="mt-1">
+                    <div class="mt-1 relative">
                         <input id="email" name="email" type="email" required
-                               class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
+                               class="custom-input appearance-none block w-full px-3 py-2 pr-10 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                placeholder="Enter your email">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg id="emailSuccessIcon" class="validation-icon text-green-500 hidden" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                            <svg id="emailErrorIcon" class="validation-icon text-red-500 hidden" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
                     </div>
+                    <div id="emailError" class="error-message hidden"></div>
                 </div>
 
                 <!-- Password Fields -->
                 <div>
                     <label for="password" class="block text-sm font-medium text-primary">
-                        Password
+                        Password <span class="text-red-500">*</span>
                     </label>
-                    <div class="mt-1">
+                    <div class="mt-1 relative">
                         <input id="password" name="password" type="password" required
-                               class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
+                               class="custom-input appearance-none block w-full px-3 py-2 pr-10 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                placeholder="Enter your password">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg id="passwordSuccessIcon" class="validation-icon text-green-500 hidden" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                            <svg id="passwordErrorIcon" class="validation-icon text-red-500 hidden" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div id="passwordError" class="error-message hidden"></div>
+
+                    <!-- Password Strength Indicator -->
+                    <div id="passwordStrength" class="password-strength hidden">
+                        <div class="password-strength-bar">
+                            <div id="passwordStrengthFill" class="password-strength-fill" style="width: 0%;"></div>
+                        </div>
+                        <p id="passwordStrengthText" class="text-xs mt-1"></p>
                     </div>
                 </div>
 
                 <div>
                     <label for="password_confirmation" class="block text-sm font-medium text-primary">
-                        Confirm Password
+                        Confirm Password <span class="text-red-500">*</span>
                     </label>
-                    <div class="mt-1">
+                    <div class="mt-1 relative">
                         <input id="password_confirmation" name="password_confirmation" type="password" required
-                               class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
+                               class="custom-input appearance-none block w-full px-3 py-2 pr-10 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
                                placeholder="Confirm your password">
-                    </div>
-                </div>
-
-                <!-- Address Fields -->
-                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <div>
-                        <label for="provinsi" class="block text-sm font-medium text-primary">
-                            Provinsi
-                        </label>
-                        <div class="mt-1">
-                            <input id="provinsi" name="provinsi" type="text" required
-                                   class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
-                                   placeholder="Provinsi">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg id="passwordConfirmationSuccessIcon" class="validation-icon text-green-500 hidden" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                            <svg id="passwordConfirmationErrorIcon" class="validation-icon text-red-500 hidden" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
                         </div>
                     </div>
-
-                    <div>
-                        <label for="kabupaten" class="block text-sm font-medium text-primary">
-                            Kabupaten
-                        </label>
-                        <div class="mt-1">
-                            <input id="kabupaten" name="kabupaten" type="text" required
-                                   class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
-                                   placeholder="Kabupaten">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <div>
-                        <label for="kecamatan" class="block text-sm font-medium text-primary">
-                            Kecamatan
-                        </label>
-                        <div class="mt-1">
-                            <input id="kecamatan" name="kecamatan" type="text" required
-                                   class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
-                                   placeholder="Kecamatan">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="postal_code" class="block text-sm font-medium text-primary">
-                            Postal Code
-                        </label>
-                        <div class="mt-1">
-                            <input id="postal_code" name="postal_code" type="text" required
-                                   class="custom-input appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
-                                   placeholder="Postal Code">
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <label for="address" class="block text-sm font-medium text-primary">
-                        Address
-                    </label>
-                    <div class="mt-1">
-                        <textarea id="address" name="address" rows="3" required
-                                  class="custom-textarea appearance-none block w-full px-3 py-2 border rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 sm:text-sm"
-                                  placeholder="Enter your full address"></textarea>
-                    </div>
+                    <div id="passwordConfirmationError" class="error-message hidden"></div>
                 </div>
 
                 <!-- Submit Button -->
@@ -298,6 +345,14 @@
                             </svg>
                         </span>
                     </button>
+                </div>
+
+                <!-- Note about address -->
+                <div class="text-center">
+                    <p class="text-sm text-secondary">
+                        <i class="fas fa-info-circle text-orange"></i>
+                        You can complete your profile and address information after registration
+                    </p>
                 </div>
             </form>
 
@@ -320,8 +375,200 @@
         </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <script>
         $(document).ready(function() {
+            // Validation functions
+            function validateName(name) {
+                return name.trim().length > 0 && name.length <= 255;
+            }
+
+            function validateEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email) && email.length <= 255;
+            }
+
+            function validatePassword(password) {
+                return password.length >= 8;
+            }
+
+            function validatePasswordMatch(password, confirmation) {
+                return password === confirmation && password.length > 0;
+            }
+
+            function getPasswordStrength(password) {
+                let strength = 0;
+                let feedback = [];
+
+                if (password.length >= 8) strength += 1;
+                else feedback.push("At least 8 characters");
+
+                if (/[a-z]/.test(password)) strength += 1;
+                else feedback.push("lowercase letter");
+
+                if (/[A-Z]/.test(password)) strength += 1;
+                else feedback.push("uppercase letter");
+
+                if (/\d/.test(password)) strength += 1;
+                else feedback.push("number");
+
+                if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+                else feedback.push("special character");
+
+                const levels = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+                const colors = ['strength-weak', 'strength-weak', 'strength-fair', 'strength-good', 'strength-strong'];
+
+                return {
+                    strength: Math.min(strength, 4),
+                    level: levels[strength] || 'Very Weak',
+                    color: colors[strength] || 'strength-weak',
+                    feedback: feedback
+                };
+            }
+
+            function showFieldError(fieldId, message) {
+                const field = $(`#${fieldId}`);
+                const errorDiv = $(`#${fieldId}Error`);
+                const successIcon = $(`#${fieldId}SuccessIcon`);
+                const errorIcon = $(`#${fieldId}ErrorIcon`);
+
+                field.removeClass('success').addClass('error');
+                errorDiv.html(`
+                    <svg class="validation-icon" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                    ${message}
+                `).removeClass('hidden');
+
+                successIcon.addClass('hidden');
+                errorIcon.removeClass('hidden');
+            }
+
+            function showFieldSuccess(fieldId) {
+                const field = $(`#${fieldId}`);
+                const errorDiv = $(`#${fieldId}Error`);
+                const successIcon = $(`#${fieldId}SuccessIcon`);
+                const errorIcon = $(`#${fieldId}ErrorIcon`);
+
+                field.removeClass('error').addClass('success');
+                errorDiv.addClass('hidden');
+
+                successIcon.removeClass('hidden');
+                errorIcon.addClass('hidden');
+            }
+
+            function clearFieldValidation(fieldId) {
+                const field = $(`#${fieldId}`);
+                const errorDiv = $(`#${fieldId}Error`);
+                const successIcon = $(`#${fieldId}SuccessIcon`);
+                const errorIcon = $(`#${fieldId}ErrorIcon`);
+
+                field.removeClass('error success');
+                errorDiv.addClass('hidden');
+                successIcon.addClass('hidden');
+                errorIcon.addClass('hidden');
+            }
+
+            // Real-time validation
+            $('#name').on('input blur', function() {
+                const name = $(this).val().trim();
+
+                if (name === '') {
+                    clearFieldValidation('name');
+                    return;
+                }
+
+                if (!validateName(name)) {
+                    showFieldError('name', 'Name is required and must be less than 255 characters');
+                } else {
+                    showFieldSuccess('name');
+                }
+            });
+
+            $('#company_name').on('input blur', function() {
+                const companyName = $(this).val().trim();
+                const registrationType = $('input[name="registration_type"]:checked').val();
+
+                if (registrationType !== 'company') return;
+
+                if (companyName === '') {
+                    clearFieldValidation('companyName');
+                    return;
+                }
+
+                if (!validateName(companyName)) {
+                    showFieldError('companyName', 'Company name is required and must be less than 255 characters');
+                } else {
+                    showFieldSuccess('companyName');
+                }
+            });
+
+            $('#email').on('input blur', function() {
+                const email = $(this).val().trim();
+
+                if (email === '') {
+                    clearFieldValidation('email');
+                    return;
+                }
+
+                if (!validateEmail(email)) {
+                    showFieldError('email', 'Please enter a valid email address (max 255 characters)');
+                } else {
+                    showFieldSuccess('email');
+                }
+            });
+
+            $('#password').on('input', function() {
+                const password = $(this).val();
+                const strengthIndicator = $('#passwordStrength');
+                const strengthFill = $('#passwordStrengthFill');
+                const strengthText = $('#passwordStrengthText');
+
+                if (password === '') {
+                    clearFieldValidation('password');
+                    strengthIndicator.addClass('hidden');
+                    return;
+                }
+
+                const strength = getPasswordStrength(password);
+                strengthIndicator.removeClass('hidden');
+
+                // Update strength bar
+                strengthFill.removeClass('strength-weak strength-fair strength-good strength-strong')
+                          .addClass(strength.color)
+                          .css('width', `${(strength.strength + 1) * 20}%`);
+
+                strengthText.text(`${strength.level}${strength.feedback.length > 0 ? ' - Missing: ' + strength.feedback.join(', ') : ''}`);
+
+                if (!validatePassword(password)) {
+                    showFieldError('password', 'Password must be at least 8 characters long');
+                } else {
+                    showFieldSuccess('password');
+                }
+
+                // Revalidate password confirmation if it has value
+                const confirmation = $('#password_confirmation').val();
+                if (confirmation) {
+                    $('#password_confirmation').trigger('input');
+                }
+            });
+
+            $('#password_confirmation').on('input', function() {
+                const password = $('#password').val();
+                const confirmation = $(this).val();
+
+                if (confirmation === '') {
+                    clearFieldValidation('passwordConfirmation');
+                    return;
+                }
+
+                if (!validatePasswordMatch(password, confirmation)) {
+                    showFieldError('passwordConfirmation', 'Passwords do not match');
+                } else {
+                    showFieldSuccess('passwordConfirmation');
+                }
+            });
+
             // Handle registration type selection
             $('input[name="registration_type"]').change(function() {
                 const selectedType = $(this).val();
@@ -331,7 +578,6 @@
 
                 // Update UI based on selection
                 $('.registration-type-btn').removeClass('active').addClass('inactive');
-
                 $(this).parent().find('.registration-type-btn')
                     .removeClass('inactive')
                     .addClass('active');
@@ -344,13 +590,79 @@
                 } else {
                     companyNameField.addClass('hidden');
                     companyNameInput.attr('required', false);
+                    clearFieldValidation('companyName');
                     btnText.text('Register as Employee');
                 }
             });
 
+            // Form validation before submit
+            function validateForm() {
+                let isValid = true;
+                const name = $('#name').val().trim();
+                const email = $('#email').val().trim();
+                const password = $('#password').val();
+                const passwordConfirmation = $('#password_confirmation').val();
+                const registrationType = $('input[name="registration_type"]:checked').val();
+                const companyName = $('#company_name').val().trim();
+
+                // Name validation
+                if (!name) {
+                    showFieldError('name', 'Full name is required');
+                    isValid = false;
+                } else if (!validateName(name)) {
+                    showFieldError('name', 'Name must be less than 255 characters');
+                    isValid = false;
+                }
+
+                // Company name validation (if company registration)
+                if (registrationType === 'company') {
+                    if (!companyName) {
+                        showFieldError('companyName', 'Company name is required');
+                        isValid = false;
+                    } else if (!validateName(companyName)) {
+                        showFieldError('companyName', 'Company name must be less than 255 characters');
+                        isValid = false;
+                    }
+                }
+
+                // Email validation
+                if (!email) {
+                    showFieldError('email', 'Email address is required');
+                    isValid = false;
+                } else if (!validateEmail(email)) {
+                    showFieldError('email', 'Please enter a valid email address (max 255 characters)');
+                    isValid = false;
+                }
+
+                // Password validation
+                if (!password) {
+                    showFieldError('password', 'Password is required');
+                    isValid = false;
+                } else if (!validatePassword(password)) {
+                    showFieldError('password', 'Password must be at least 8 characters long');
+                    isValid = false;
+                }
+
+                // Password confirmation validation
+                if (!passwordConfirmation) {
+                    showFieldError('passwordConfirmation', 'Password confirmation is required');
+                    isValid = false;
+                } else if (!validatePasswordMatch(password, passwordConfirmation)) {
+                    showFieldError('passwordConfirmation', 'Passwords do not match');
+                    isValid = false;
+                }
+
+                return isValid;
+            }
+
             // Handle form submission
             $('#registrationForm').submit(function(e) {
                 e.preventDefault();
+
+                // Validate form
+                if (!validateForm()) {
+                    return;
+                }
 
                 const submitBtn = $('#submitBtn');
                 const btnText = $('#btnText');
@@ -364,11 +676,21 @@
                 btnText.text('Processing...');
                 alertContainer.empty();
 
-                // Determine the endpoint based on your API routes
+                // Determine the endpoint based on registration type
                 const endpoint = registrationType === 'company' ? '/api/v1/register-company' : '/api/v1/register';
 
                 // Prepare form data
-                const formData = new FormData(this);
+                const formData = new FormData();
+                formData.append('name', $('#name').val().trim());
+                formData.append('email', $('#email').val().trim());
+                formData.append('password', $('#password').val());
+                formData.append('password_confirmation', $('#password_confirmation').val());
+
+                if (registrationType === 'company') {
+                    formData.append('company_name', $('#company_name').val().trim());
+                }
+
+                formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
 
                 $.ajax({
                     url: endpoint,
@@ -377,11 +699,34 @@
                     processData: false,
                     contentType: false,
                     headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'Accept': 'application/json'
                     },
                     success: function(response) {
-                        window.location.href = '/verify-otp?email=' + encodeURIComponent($('#email').val());
+                        // Show success message
+                        alertContainer.html(`
+                            <div class="alert-success border rounded-md p-4 mb-4">
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <svg class="h-5 w-5 text-green-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm font-medium text-green-700">
+                                            ${response.message}
+                                        </p>
+                                        <p class="text-sm text-green-600 mt-1">
+                                            Redirecting you to email verification...
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        `);
+
+                        // Redirect to OTP verification page
+                        setTimeout(function() {
+                            window.location.href = '/verify-otp?email=' + encodeURIComponent($('#email').val().trim());
+                        });
                     },
                     error: function(xhr) {
                         let errorMessage = 'Registration failed. Please try again.';
@@ -393,7 +738,7 @@
                             }
                             if (xhr.responseJSON.errors) {
                                 const errors = xhr.responseJSON.errors;
-                                errorDetails = '<ul class="mt-2 text-sm text-red-600">';
+                                errorDetails = '<ul class="mt-2 text-sm text-red-600 space-y-1">';
                                 Object.keys(errors).forEach(function(key) {
                                     errors[key].forEach(function(error) {
                                         errorDetails += `<li>• ${error}</li>`;
@@ -401,10 +746,14 @@
                                 });
                                 errorDetails += '</ul>';
                             }
+                        } else if (xhr.status === 422) {
+                            errorMessage = 'Please check your input and try again.';
+                        } else if (xhr.status === 500) {
+                            errorMessage = 'Server error. Please try again later.';
                         }
 
                         alertContainer.html(`
-                            <div class="alert-error border rounded-md p-4">
+                            <div class="alert-error border rounded-md p-4 mb-4">
                                 <div class="flex">
                                     <div class="flex-shrink-0">
                                         <svg class="h-5 w-5 text-red-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
@@ -420,6 +769,9 @@
                                 </div>
                             </div>
                         `);
+
+                        // Scroll to top to show error
+                        $('html, body').animate({ scrollTop: 0 }, 500);
                     },
                     complete: function() {
                         // Reset loading state
@@ -429,6 +781,20 @@
                         btnText.text(registrationType === 'company' ? 'Register as Company' : 'Register as Employee');
                     }
                 });
+            });
+
+            // Auto-focus name field
+            $('#name').focus();
+
+            // Clear validation when form is reset
+            $('#registrationForm')[0].addEventListener('reset', function() {
+                clearFieldValidation('name');
+                clearFieldValidation('companyName');
+                clearFieldValidation('email');
+                clearFieldValidation('password');
+                clearFieldValidation('passwordConfirmation');
+                $('#passwordStrength').addClass('hidden');
+                $('#alertContainer').empty();
             });
         });
     </script>

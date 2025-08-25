@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,21 +22,20 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--light-bg);
             margin: 0;
         }
 
-        /* Sidebar */
         .sidebar {
             position: fixed;
             top: 0;
             left: 0;
             height: 100vh;
             width: var(--sidebar-width);
-            background: white;
+            background: #fff;
             border-right: 1px solid var(--border-color);
-            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
             overflow-y: auto;
             z-index: 1000;
             transition: transform 0.3s ease;
@@ -51,7 +49,7 @@
             padding: 1.5rem;
             border-bottom: 1px solid var(--border-color);
             background: var(--primary-gradient);
-            color: white;
+            color: #fff;
         }
 
         .sidebar-brand {
@@ -76,18 +74,18 @@
             text-decoration: none;
             transition: all 0.3s ease;
             border: none;
-            background: none;
+            background: transparent;
             width: 100%;
             text-align: left;
         }
 
         .nav-link:hover {
-            background-color: rgba(255, 102, 0, 0.1);
+            background-color: rgba(255,102,0,0.1);
             color: var(--primary-color);
         }
 
         .nav-link.active {
-            background-color: rgba(255, 102, 0, 0.15);
+            background-color: rgba(255,102,0,0.15);
             color: var(--primary-color);
             font-weight: 600;
         }
@@ -97,7 +95,6 @@
             margin-right: 0.75rem;
         }
 
-        /* Main Content */
         .main-content {
             margin-left: var(--sidebar-width);
             min-height: 100vh;
@@ -109,10 +106,10 @@
         }
 
         .topbar {
-            background: white;
+            background: #fff;
             border-bottom: 1px solid var(--border-color);
             padding: 1rem 1.5rem;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             position: sticky;
             top: 0;
             z-index: 999;
@@ -122,7 +119,6 @@
             padding: 1.5rem;
         }
 
-        /* Stats Cards */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -131,10 +127,10 @@
         }
 
         .stat-card {
-            background: white;
+            background: #fff;
             border-radius: 12px;
             padding: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             border-left: 4px solid var(--primary-color);
             transition: transform 0.3s ease;
         }
@@ -143,28 +139,10 @@
             transform: translateY(-2px);
         }
 
-        .stat-card.danger {
-            border-left-color: var(--danger-color);
-        }
-
-        .stat-card.success {
-            border-left-color: var(--success-color);
-        }
-
-        .stat-card.warning {
-            border-left-color: var(--warning-color);
-        }
-
-        .stat-card.info {
-            border-left-color: var(--info-color);
-        }
-
-        .stat-header {
-            display: flex;
-            justify-content: between;
-            align-items: center;
-            margin-bottom: 0.5rem;
-        }
+        .stat-card.danger { border-left-color: var(--danger-color); }
+        .stat-card.success { border-left-color: var(--success-color); }
+        .stat-card.warning { border-left-color: var(--warning-color); }
+        .stat-card.info { border-left-color: var(--info-color); }
 
         .stat-icon {
             width: 40px;
@@ -174,28 +152,14 @@
             align-items: center;
             justify-content: center;
             font-size: 1.2rem;
-            color: white;
+            color: #fff;
         }
 
-        .stat-icon.primary {
-            background: var(--primary-gradient);
-        }
-
-        .stat-icon.danger {
-            background: linear-gradient(135deg, var(--danger-color), #e74c3c);
-        }
-
-        .stat-icon.success {
-            background: linear-gradient(135deg, var(--success-color), #2ecc71);
-        }
-
-        .stat-icon.warning {
-            background: linear-gradient(135deg, var(--warning-color), #f39c12);
-        }
-
-        .stat-icon.info {
-            background: linear-gradient(135deg, var(--info-color), #3498db);
-        }
+        .stat-icon.primary { background: var(--primary-gradient); }
+        .stat-icon.danger { background: linear-gradient(135deg, var(--danger-color), #e74c3c); }
+        .stat-icon.success { background: linear-gradient(135deg, var(--success-color), #2ecc71); }
+        .stat-icon.warning { background: linear-gradient(135deg, var(--warning-color), #f39c12); }
+        .stat-icon.info { background: linear-gradient(135deg, var(--info-color), #3498db); }
 
         .stat-number {
             font-size: 2rem;
@@ -210,11 +174,10 @@
             margin: 0;
         }
 
-        /* Data Tables */
         .data-card {
-            background: white;
+            background: #fff;
             border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             margin-bottom: 1.5rem;
         }
 
@@ -261,7 +224,6 @@
             border-top: 1px solid #dee2e6;
         }
 
-        /* Filters and Search */
         .filters-container {
             display: flex;
             gap: 1rem;
@@ -286,8 +248,7 @@
             color: #6c757d;
         }
 
-        /* Badges and Status */
-        .status-badge {
+        .status-badge, .role-badge {
             padding: 0.25rem 0.75rem;
             border-radius: 20px;
             font-size: 0.75rem;
@@ -296,53 +257,30 @@
         }
 
         .status-badge.active {
-            background-color: rgba(40, 167, 69, 0.1);
+            background-color: rgba(40,167,69,0.1);
             color: var(--success-color);
         }
 
         .status-badge.suspended {
-            background-color: rgba(220, 53, 69, 0.1);
+            background-color: rgba(220,53,69,0.1);
             color: var(--danger-color);
         }
 
         .status-badge.open {
-            background-color: rgba(40, 167, 69, 0.1);
+            background-color: rgba(40,167,69,0.1);
             color: var(--success-color);
         }
 
         .status-badge.closed {
-            background-color: rgba(108, 117, 125, 0.1);
+            background-color: rgba(108,117,125,0.1);
             color: #6c757d;
         }
 
         .status-badge.flagged {
-            background-color: rgba(220, 53, 69, 0.1);
+            background-color: rgba(220,53,69,0.1);
             color: var(--danger-color);
         }
 
-        .role-badge {
-            padding: 0.25rem 0.5rem;
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-
-        .role-badge.programmer {
-            background-color: rgba(23, 162, 184, 0.1);
-            color: var(--info-color);
-        }
-
-        .role-badge.company {
-            background-color: rgba(255, 102, 0, 0.1);
-            color: var(--primary-color);
-        }
-
-        .role-badge.admin {
-            background-color: rgba(220, 53, 69, 0.1);
-            color: var(--danger-color);
-        }
-
-        /* Action Buttons */
         .action-buttons {
             display: flex;
             gap: 0.5rem;
@@ -357,53 +295,33 @@
             transition: all 0.3s ease;
         }
 
-        .btn-flag {
-            background-color: rgba(255, 193, 7, 0.1);
-            color: var(--warning-color);
-            border-color: rgba(255, 193, 7, 0.2);
+        .category-logo {
+            width: 32px;
+            height: 32px;
+            object-fit: cover;
+            border-radius: 6px;
         }
 
-        .btn-flag:hover {
-            background-color: var(--warning-color);
+        .category-logo-placeholder {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-gradient);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             color: white;
+            font-weight: bold;
+            font-size: 0.75rem;
         }
 
-        .btn-flag.flagged {
-            background-color: rgba(220, 53, 69, 0.1);
-            color: var(--danger-color);
-            border-color: rgba(220, 53, 69, 0.2);
-        }
-
-        .btn-suspend {
-            background-color: rgba(220, 53, 69, 0.1);
-            color: var(--danger-color);
-            border-color: rgba(220, 53, 69, 0.2);
-        }
-
-        .btn-suspend:hover {
-            background-color: var(--danger-color);
-            color: white;
-        }
-
-        .btn-reactivate {
-            background-color: rgba(40, 167, 69, 0.1);
-            color: var(--success-color);
-            border-color: rgba(40, 167, 69, 0.2);
-        }
-
-        .btn-reactivate:hover {
-            background-color: var(--success-color);
-            color: white;
-        }
-
-        /* Loading States */
         .loading-overlay {
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255,255,255,0.8);
             display: none;
             align-items: center;
             justify-content: center;
@@ -414,10 +332,9 @@
             display: flex;
         }
 
-        /* Bulk Actions */
         .bulk-actions {
-            background-color: rgba(255, 102, 0, 0.1);
-            border: 1px solid rgba(255, 102, 0, 0.2);
+            background-color: rgba(255,102,0,0.1);
+            border: 1px solid rgba(255,102,0,0.2);
             border-radius: 8px;
             padding: 1rem;
             margin-bottom: 1rem;
@@ -428,29 +345,17 @@
             display: block;
         }
 
-        /* Pagination */
-        .pagination {
-            justify-content: center;
-            margin: 1.5rem 0 0 0;
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
 
-        .page-link {
-            color: var(--primary-color);
-            border-color: var(--border-color);
-        }
-
-        .page-item.active .page-link {
+        .form-check-input:checked {
             background-color: var(--primary-color);
             border-color: var(--primary-color);
         }
 
-        .page-link:hover {
-            color: var(--primary-color);
-            background-color: rgba(255, 102, 0, 0.1);
-            border-color: var(--primary-color);
-        }
-
-        /* Mobile Responsive */
         @media (max-width: 768px) {
             .sidebar {
                 transform: translateX(-100%);
@@ -476,132 +381,67 @@
             .search-box {
                 min-width: auto;
             }
-
-            .action-buttons {
-                flex-direction: column;
-            }
         }
 
-        /* Dark mode toggle - optional */
-        .theme-toggle {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            z-index: 1000;
-        }
-
-        /* Modal customizations */
-        .modal-content {
-            border-radius: 12px;
-            border: none;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .modal-header {
-            border-bottom: 1px solid var(--border-color);
-            padding: 1.5rem;
-        }
-
-        .modal-body {
-            padding: 1.5rem;
-        }
-
-        .modal-footer {
-            border-top: 1px solid var(--border-color);
-            padding: 1rem 1.5rem;
-        }
-
-        /* Custom checkboxes */
-        .form-check-input:checked {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-        }
-
-        /* Animations */
         .fade-in {
             animation: fadeIn 0.5s ease-in;
         }
 
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .slide-up {
-            animation: slideUp 0.3s ease-out;
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
-
 <body>
     <!-- Sidebar -->
     <nav class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <h4 class="sidebar-brand">
-                <i class="fas fa-shield-alt me-2"></i>Admin Panel
+                <i class="fas fa-shield-alt me-2"></i>
+                Admin Panel
             </h4>
         </div>
         <div class="sidebar-nav">
             <ul class="nav flex-column">
                 <li class="nav-item">
                     <button class="nav-link active" data-section="dashboard">
-                        <i class="fas fa-tachometer-alt"></i>
-                        Dashboard
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
                     </button>
                 </li>
                 <li class="nav-item">
                     <button class="nav-link" data-section="users">
-                        <i class="fas fa-users"></i>
-                        Manage Users
+                        <i class="fas fa-users"></i> Manage Users
                     </button>
                 </li>
                 <li class="nav-item">
                     <button class="nav-link" data-section="jobs">
-                        <i class="fas fa-briefcase"></i>
-                        Manage Jobs
+                        <i class="fas fa-briefcase"></i> Manage Jobs
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-section="categories">
+                        <i class="fas fa-tags"></i> Manage Categories
                     </button>
                 </li>
                 <li class="nav-item">
                     <button class="nav-link" data-section="reports">
-                        <i class="fas fa-chart-bar"></i>
-                        Reports
+                        <i class="fas fa-chart-bar"></i> Reports
                     </button>
                 </li>
                 <li class="nav-item">
                     <button class="nav-link" data-section="settings">
-                        <i class="fas fa-cog"></i>
-                        Settings
+                        <i class="fas fa-cog"></i> Settings
                     </button>
                 </li>
                 <li class="nav-item mt-4">
-                    <a href="/" class="nav-link">
-                        <i class="fas fa-home"></i>
-                        Back to Site
+                    <a class="nav-link" href="/">
+                        <i class="fas fa-home"></i> Back to Site
                     </a>
                 </li>
                 <li class="nav-item">
                     <button class="nav-link" onclick="logout()">
-                        <i class="fas fa-sign-out-alt"></i>
-                        Logout
+                        <i class="fas fa-sign-out-alt"></i> Logout
                     </button>
                 </li>
             </ul>
@@ -610,30 +450,25 @@
 
     <!-- Main Content -->
     <div class="main-content" id="mainContent">
-        <!-- Topbar -->
+        <!-- Top Bar -->
         <div class="topbar">
             <div class="d-flex justify-content-between align-items-center">
                 <div class="d-flex align-items-center">
-                    <button class="btn btn-outline-secondary me-3 d-md-none" id="sidebarToggle">
+                    <button class="btn btn-outline-secondary d-md-none me-3" id="sidebarToggle">
                         <i class="fas fa-bars"></i>
                     </button>
                     <h5 class="mb-0" id="pageTitle">Dashboard Overview</h5>
                 </div>
                 <div class="d-flex align-items-center">
-                    <span class="text-muted me-3" id="userName">Welcome, King</span>
+                    <span class="text-muted me-3" id="userName">Welcome, Admin</span>
                     <div class="dropdown">
-                        <button class="btn btn-outline-secondary dropdown-toggle" type="button"
-                            data-bs-toggle="dropdown">
+                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
                             <i class="fas fa-user-circle"></i>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Profile</a>
-                            </li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li><a class="dropdown-item" href="#" onclick="logout()"><i
-                                        class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                            <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
                         </ul>
                     </div>
                 </div>
@@ -643,13 +478,8 @@
         <!-- Content Wrapper -->
         <div class="content-wrapper">
             <!-- Dashboard Section -->
-            <div id="dashboardSection" class="content-section active">
-                <!-- Stats Grid -->
-                <div class="stats-grid" id="statsGrid">
-                    <!-- Stats cards will be populated here -->
-                </div>
-
-                <!-- Recent Activities -->
+            <div class="content-section active" id="dashboardSection">
+                <div class="stats-grid" id="statsGrid"></div>
                 <div class="data-card">
                     <div class="data-card-header">
                         <h5 class="data-card-title">Recent Activities</h5>
@@ -658,23 +488,20 @@
                         </button>
                     </div>
                     <div class="data-card-body">
-                        <div id="activitiesContainer">
-                            <!-- Activities will be populated here -->
-                        </div>
+                        <div id="activitiesContainer"></div>
                     </div>
                 </div>
             </div>
 
             <!-- Users Section -->
-            <div id="usersSection" class="content-section" style="display: none;">
+            <div class="content-section" id="usersSection" style="display: none;">
                 <div class="data-card">
                     <div class="data-card-header">
                         <h5 class="data-card-title">User Management</h5>
                         <div class="filters-container">
                             <div class="search-box">
                                 <i class="fas fa-search search-icon"></i>
-                                <input type="text" class="form-control" placeholder="Search users..."
-                                    id="userSearch">
+                                <input type="text" class="form-control" id="userSearch" placeholder="Search users...">
                             </div>
                             <select class="form-select" id="userRoleFilter" style="width: auto;">
                                 <option value="">All Roles</option>
@@ -694,32 +521,10 @@
                                 <span class="visually-hidden">Loading...</span>
                             </div>
                         </div>
-
-                        <!-- Bulk Actions -->
-                        <div class="bulk-actions" id="usersBulkActions">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span id="selectedUsersCount">0 users selected</span>
-                                <div class="d-flex gap-2">
-                                    <button class="btn btn-sm btn-warning" onclick="bulkUserAction('suspend')">
-                                        <i class="fas fa-ban me-1"></i>Suspend Selected
-                                    </button>
-                                    <button class="btn btn-sm btn-success" onclick="bulkUserAction('reactivate')">
-                                        <i class="fas fa-check me-1"></i>Reactivate Selected
-                                    </button>
-                                    <button class="btn btn-sm btn-secondary" onclick="clearUserSelection()">
-                                        <i class="fas fa-times me-1"></i>Clear Selection
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
                         <div class="table-responsive">
                             <table class="table">
                                 <thead>
                                     <tr>
-                                        <th>
-                                            <input type="checkbox" class="form-check-input" id="selectAllUsers">
-                                        </th>
                                         <th>User</th>
                                         <th>Role</th>
                                         <th>Status</th>
@@ -727,9 +532,7 @@
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody id="usersTableBody">
-                                    <!-- Users will be populated here -->
-                                </tbody>
+                                <tbody id="usersTableBody"></tbody>
                             </table>
                         </div>
                         <div id="usersPagination"></div>
@@ -738,29 +541,20 @@
             </div>
 
             <!-- Jobs Section -->
-            <div id="jobsSection" class="content-section" style="display: none;">
+            <div class="content-section" id="jobsSection" style="display: none;">
                 <div class="data-card">
                     <div class="data-card-header">
                         <h5 class="data-card-title">Job Management</h5>
                         <div class="filters-container">
                             <div class="search-box">
                                 <i class="fas fa-search search-icon"></i>
-                                <input type="text" class="form-control" placeholder="Search jobs..."
-                                    id="jobSearch">
+                                <input type="text" class="form-control" id="jobSearch" placeholder="Search jobs...">
                             </div>
                             <select class="form-select" id="jobStatusFilter" style="width: auto;">
                                 <option value="">All Status</option>
                                 <option value="open">Open</option>
                                 <option value="closed">Closed</option>
                                 <option value="flagged">Flagged</option>
-                            </select>
-                            <select class="form-select" id="jobCategoryFilter" style="width: auto;">
-                                <option value="">All Categories</option>
-                                <option value="frontend">Frontend</option>
-                                <option value="backend">Backend</option>
-                                <option value="fullstack">Full Stack</option>
-                                <option value="mobile">Mobile</option>
-                                <option value="devops">DevOps</option>
                             </select>
                         </div>
                     </div>
@@ -770,35 +564,10 @@
                                 <span class="visually-hidden">Loading...</span>
                             </div>
                         </div>
-
-                        <!-- Bulk Actions -->
-                        <div class="bulk-actions" id="jobsBulkActions">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span id="selectedJobsCount">0 jobs selected</span>
-                                <div class="d-flex gap-2">
-                                    <button class="btn btn-sm btn-warning" onclick="bulkJobAction('flag')">
-                                        <i class="fas fa-flag me-1"></i>Flag Selected
-                                    </button>
-                                    <button class="btn btn-sm btn-secondary" onclick="bulkJobAction('close')">
-                                        <i class="fas fa-times-circle me-1"></i>Close Selected
-                                    </button>
-                                    <button class="btn btn-sm btn-danger" onclick="bulkJobAction('delete')">
-                                        <i class="fas fa-trash me-1"></i>Delete Selected
-                                    </button>
-                                    <button class="btn btn-sm btn-secondary" onclick="clearJobSelection()">
-                                        <i class="fas fa-times me-1"></i>Clear Selection
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
                         <div class="table-responsive">
                             <table class="table">
                                 <thead>
                                     <tr>
-                                        <th>
-                                            <input type="checkbox" class="form-check-input" id="selectAllJobs">
-                                        </th>
                                         <th>Job Title</th>
                                         <th>Company</th>
                                         <th>Category</th>
@@ -807,9 +576,7 @@
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody id="jobsTableBody">
-                                    <!-- Jobs will be populated here -->
-                                </tbody>
+                                <tbody id="jobsTableBody"></tbody>
                             </table>
                         </div>
                         <div id="jobsPagination"></div>
@@ -817,15 +584,50 @@
                 </div>
             </div>
 
+            <!-- Categories Section -->
+            <div class="content-section" id="categoriesSection" style="display: none;">
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <h5 class="data-card-title">Category Management</h5>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary" onclick="openCategoryModal()">
+                                <i class="fas fa-plus me-1"></i>Add Category
+                            </button>
+                        </div>
+                    </div>
+                    <div class="data-card-body position-relative">
+                        <div class="loading-overlay" id="categoriesLoading">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Jobs Count</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="categoriesTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div id="categoriesPagination"></div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Reports Section -->
-            <div id="reportsSection" class="content-section" style="display: none;">
+            <div class="content-section" id="reportsSection" style="display: none;">
                 <div class="data-card">
                     <div class="data-card-header">
                         <h5 class="data-card-title">Reports & Analytics</h5>
                     </div>
                     <div class="data-card-body">
                         <div class="text-center py-5">
-                            <i class="fas fa-chart-line fa-4x text-muted mb-3"></i>
+                            <i class="fas fa-chart-line fa-4x mb-3 text-muted"></i>
                             <h4 class="text-muted">Reports Coming Soon</h4>
                             <p class="text-muted">Advanced analytics and reporting features will be available here.</p>
                         </div>
@@ -834,14 +636,14 @@
             </div>
 
             <!-- Settings Section -->
-            <div id="settingsSection" class="content-section" style="display: none;">
+            <div class="content-section" id="settingsSection" style="display: none;">
                 <div class="data-card">
                     <div class="data-card-header">
                         <h5 class="data-card-title">Admin Settings</h5>
                     </div>
                     <div class="data-card-body">
                         <div class="text-center py-5">
-                            <i class="fas fa-cogs fa-4x text-muted mb-3"></i>
+                            <i class="fas fa-cogs fa-4x mb-3 text-muted"></i>
                             <h4 class="text-muted">Settings Coming Soon</h4>
                             <p class="text-muted">System configuration and admin settings will be available here.</p>
                         </div>
@@ -851,43 +653,49 @@
         </div>
     </div>
 
-    <!-- User Detail Modal -->
-    <div class="modal fade" id="userDetailModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
+    <!-- Category Modal -->
+    <div class="modal fade" id="categoryModal" tabindex="-1">
+        <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">User Details</h5>
+                    <h5 class="modal-title" id="categoryModalTitle">Add Category</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body" id="userDetailContent">
-                    <!-- User details will be loaded here -->
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                </div>
+                <form id="categoryForm">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="categoryName" class="form-label">Category Name</label>
+                            <input type="text" class="form-control" id="categoryName" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="categoryLogo" class="form-label">Category Logo</label>
+                            <input type="file" class="form-control" id="categoryLogo" name="logo" accept="image/*">
+                            <small class="form-text text-muted">Supported formats: JPG, PNG, GIF, SVG (Max: 2MB)</small>
+                        </div>
+                        <div class="mb-3" id="currentLogoContainer" style="display: none;">
+                            <label class="form-label">Current Logo</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <img id="currentLogo" src="" alt="Current logo" style="width: 64px; height: 64px; object-fit: cover; border-radius: 8px;">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="removeLogo" name="remove_logo">
+                                    <label class="form-check-label" for="removeLogo">Remove current logo</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="categorySubmitBtn">
+                            <span class="spinner-border spinner-border-sm d-none me-2"></span>
+                            Save Category
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
 
-    <!-- Job Detail Modal -->
-    <div class="modal fade" id="jobDetailModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Job Details</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body" id="jobDetailContent">
-                    <!-- Job details will be loaded here -->
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Confirmation Modal -->
+    <!-- Confirm Modal -->
     <div class="modal fade" id="confirmModal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -895,9 +703,7 @@
                     <h5 class="modal-title" id="confirmTitle">Confirm Action</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body" id="confirmMessage">
-                    Are you sure you want to perform this action?
-                </div>
+                <div class="modal-body" id="confirmMessage">Are you sure you want to perform this action?</div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                     <button type="button" class="btn btn-danger" id="confirmAction">Confirm</button>
@@ -912,21 +718,20 @@
             constructor() {
                 this.currentPage = {
                     users: 1,
-                    jobs: 1
+                    jobs: 1,
+                    categories: 1
                 };
                 this.currentFilters = {
                     users: {},
-                    jobs: {}
+                    jobs: {},
+                    categories: {}
                 };
-                this.selectedItems = {
-                    users: new Set(),
-                    jobs: new Set()
-                };
+                this.editingCategoryId = null;
                 this.init();
             }
 
             init() {
-                this.loadUser()
+                this.loadUser();
                 this.bindEvents();
                 this.loadDashboardStats();
                 this.loadRecentActivities();
@@ -959,14 +764,11 @@
                 document.getElementById('userRoleFilter')?.addEventListener('change', () => this.filterUsers());
                 document.getElementById('userStatusFilter')?.addEventListener('change', () => this.filterUsers());
                 document.getElementById('jobStatusFilter')?.addEventListener('change', () => this.filterJobs());
-                document.getElementById('jobCategoryFilter')?.addEventListener('change', () => this.filterJobs());
 
-                // Select all checkboxes
-                document.getElementById('selectAllUsers')?.addEventListener('change', (e) => {
-                    this.toggleSelectAll('users', e.target.checked);
-                });
-                document.getElementById('selectAllJobs')?.addEventListener('change', (e) => {
-                    this.toggleSelectAll('jobs', e.target.checked);
+                // Category form
+                document.getElementById('categoryForm')?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveCategoryForm();
                 });
             }
 
@@ -982,6 +784,7 @@
                     dashboard: 'Dashboard Overview',
                     users: 'User Management',
                     jobs: 'Job Management',
+                    categories: 'Category Management',
                     reports: 'Reports & Analytics',
                     settings: 'Admin Settings'
                 };
@@ -1000,6 +803,9 @@
                         break;
                     case 'jobs':
                         this.loadJobs();
+                        break;
+                    case 'categories':
+                        this.loadCategories();
                         break;
                 }
             }
@@ -1105,14 +911,14 @@
                             </div>
                         </div>
                     </div>
-                    <div class="stat-card primary fade-in" style="animation-delay: 0.5s;">
+                    <div class="stat-card info fade-in" style="animation-delay: 0.5s;">
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
-                                <h3 class="stat-number">${stats.jobs_this_month || 0}</h3>
-                                <p class="stat-label">Jobs This Month</p>
+                                <h3 class="stat-number">${stats.total_categories || 0}</h3>
+                                <p class="stat-label">Categories</p>
                             </div>
-                            <div class="stat-icon primary">
-                                <i class="fas fa-calendar"></i>
+                            <div class="stat-icon info">
+                                <i class="fas fa-tags"></i>
                             </div>
                         </div>
                     </div>
@@ -1141,10 +947,27 @@
 
                 container.innerHTML = activities.map(activity => {
                     const isUser = activity.type === 'user_registered';
+                    const isCategory = activity.type === 'category_created';
                     const data = activity.data;
-                    const icon = isUser ? 'fa-user-plus' : 'fa-briefcase';
-                    const color = isUser ? 'text-info' : 'text-success';
-                    const timeAgo = this.formatTimeAgo(activity.created_at);
+
+                    let icon, color, title, subtitle;
+
+                    if (isUser) {
+                        icon = 'fa-user-plus';
+                        color = 'text-info';
+                        title = `New ${data.role} registered: ${data.name}`;
+                        subtitle = `${data.email} • ${this.formatTimeAgo(activity.created_at)}`;
+                    } else if (isCategory) {
+                        icon = 'fa-tag';
+                        color = 'text-warning';
+                        title = `New category created: ${data.name}`;
+                        subtitle = this.formatTimeAgo(activity.created_at);
+                    } else {
+                        icon = 'fa-briefcase';
+                        color = 'text-success';
+                        title = `New job posted: ${data.title}`;
+                        subtitle = `${data.company?.company_name || 'Unknown Company'} • ${this.formatTimeAgo(activity.created_at)}`;
+                    }
 
                     return `
                         <div class="d-flex align-items-center p-3 border-bottom">
@@ -1152,27 +975,205 @@
                                 <i class="fas ${icon} ${color} fa-lg"></i>
                             </div>
                             <div class="flex-grow-1">
-                                <div class="fw-semibold">
-                                    ${isUser ?
-                                        `New ${data.role} registered: ${data.name}` :
-                                        `New job posted: ${data.title}`
-                                    }
-                                </div>
-                                <small class="text-muted">
-                                    ${isUser ? data.email : data.company?.company_name || 'Unknown Company'} • ${timeAgo}
-                                </small>
-                            </div>
-                            <div>
-                                <button class="btn btn-sm btn-outline-primary"
-                                        onclick="adminDashboard.${isUser ? 'showUserDetails' : 'showJobDetails'}(${data.id})">
-                                    View
-                                </button>
+                                <div class="fw-semibold">${title}</div>
+                                <small class="text-muted">${subtitle}</small>
                             </div>
                         </div>
                     `;
                 }).join('');
             }
 
+            // Categories Management
+            async loadCategories(page = 1) {
+                this.showLoading('categories', true);
+                try {
+                    const params = new URLSearchParams({
+                        page: page,
+                        ...this.currentFilters.categories
+                    });
+
+                    const response = await this.fetchAPI(`/api/v1/admin/categories?${params}`);
+                    this.renderCategories(response);
+                    this.renderPagination('categories', response);
+                } catch (error) {
+                    console.error('Error loading categories:', error);
+                    this.showError('Failed to load categories');
+                } finally {
+                    this.showLoading('categories', false);
+                }
+            }
+
+            renderCategories(data) {
+                const tbody = document.getElementById('categoriesTableBody');
+                if (!data.data || data.data.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="4" class="text-center py-4">
+                                <p class="text-muted mb-0">No categories found</p>
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                tbody.innerHTML = data.data.map(category => `
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    ${category.logo_url ?
+                                        `<img src="${category.logo_url}" alt="${category.name}" class="category-logo">` :
+                                        `<div class="category-logo-placeholder">${category.name.charAt(0).toUpperCase()}</div>`
+                                    }
+                                </div>
+                                <div>
+                                    <div class="fw-semibold">${category.name}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary">${category.jobs_count} jobs</span>
+                        </td>
+                        <td>
+                            <small class="text-muted">${this.formatDate(category.created_at)}</small>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-primary" onclick="adminDashboard.editCategory(${category.id})"
+                                        title="Edit Category">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                ${category.can_be_deleted ? `
+                                    <button class="btn-action btn-danger" onclick="adminDashboard.deleteCategory(${category.id})"
+                                            title="Delete Category">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                ` : `
+                                    <button class="btn-action btn-secondary" disabled title="Cannot delete - has jobs">
+                                        <i class="fas fa-lock"></i>
+                                    </button>
+                                `}
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            openCategoryModal(category = null) {
+                this.editingCategoryId = category ? category.id : null;
+                const modal = new bootstrap.Modal(document.getElementById('categoryModal'));
+                const form = document.getElementById('categoryForm');
+                const title = document.getElementById('categoryModalTitle');
+                const currentLogoContainer = document.getElementById('currentLogoContainer');
+
+                // Reset form
+                form.reset();
+                document.getElementById('removeLogo').checked = false;
+
+                if (category) {
+                    // Edit mode
+                    title.textContent = 'Edit Category';
+                    document.getElementById('categoryName').value = category.name;
+
+                    if (category.logo_url) {
+                        document.getElementById('currentLogo').src = category.logo_url;
+                        currentLogoContainer.style.display = 'block';
+                    } else {
+                        currentLogoContainer.style.display = 'none';
+                    }
+                } else {
+                    // Add mode
+                    title.textContent = 'Add Category';
+                    currentLogoContainer.style.display = 'none';
+                }
+
+                modal.show();
+            }
+
+            async editCategory(id) {
+                try {
+                    const category = await this.fetchAPI(`/api/v1/admin/categories/${id}`);
+                    this.openCategoryModal(category);
+                } catch (error) {
+                    console.error('Error loading category details:', error);
+                    this.showError('Failed to load category details');
+                }
+            }
+
+            async saveCategoryForm() {
+                const form = document.getElementById('categoryForm');
+                const formData = new FormData(form);
+                const submitBtn = document.getElementById('categorySubmitBtn');
+                const spinner = submitBtn.querySelector('.spinner-border');
+
+                try {
+                    // Show loading
+                    submitBtn.disabled = true;
+                    spinner.classList.remove('d-none');
+
+                    let url, method;
+                    if (this.editingCategoryId) {
+                        url = `/api/v1/admin/categories/${this.editingCategoryId}`;
+                        method = 'POST'; // Laravel expects POST with _method for file uploads
+                        formData.append('_method', 'PUT');
+                    } else {
+                        url = '/api/v1/admin/categories';
+                        method = 'POST';
+                    }
+
+                    const response = await fetch(url, {
+                        method: method,
+                        headers: {
+                            'Authorization': 'Bearer ' + localStorage.getItem('auth_token'),
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                        },
+                        body: formData
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.message || 'Failed to save category');
+                    }
+
+                    const data = await response.json();
+                    this.showSuccess(data.message);
+
+                    // Close modal and refresh
+                    bootstrap.Modal.getInstance(document.getElementById('categoryModal')).hide();
+                    this.loadCategories(this.currentPage.categories);
+                    this.loadDashboardStats(); // Refresh stats
+
+                } catch (error) {
+                    console.error('Error saving category:', error);
+                    this.showError(error.message || 'Failed to save category');
+                } finally {
+                    // Hide loading
+                    submitBtn.disabled = false;
+                    spinner.classList.add('d-none');
+                }
+            }
+
+            async deleteCategory(id) {
+                this.confirmAction(
+                    'Delete Category',
+                    'Are you sure you want to delete this category? This action cannot be undone.',
+                    async () => {
+                        try {
+                            await this.fetchAPI(`/api/v1/admin/categories/${id}`, {
+                                method: 'DELETE'
+                            });
+                            this.showSuccess('Category deleted successfully');
+                            this.loadCategories(this.currentPage.categories);
+                            this.loadDashboardStats(); // Refresh stats
+                        } catch (error) {
+                            console.error('Error deleting category:', error);
+                            this.showError('Failed to delete category');
+                        }
+                    }
+                );
+            }
+
+            // Users Management (simplified)
             async loadUsers(page = 1) {
                 this.showLoading('users', true);
                 try {
@@ -1197,7 +1198,7 @@
                 if (!data.data || data.data.length === 0) {
                     tbody.innerHTML = `
                         <tr>
-                            <td colspan="6" class="text-center py-4">
+                            <td colspan="5" class="text-center py-4">
                                 <p class="text-muted mb-0">No users found</p>
                             </td>
                         </tr>
@@ -1208,24 +1209,16 @@
                 tbody.innerHTML = data.data.map(user => `
                     <tr>
                         <td>
-                            <input type="checkbox" class="form-check-input user-checkbox"
-                                   value="${user.id}" onchange="adminDashboard.toggleUserSelection(${user.id})">
-                        </td>
-                        <td>
                             <div class="d-flex align-items-center">
                                 <div class="me-3">
                                     <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center"
-                                         style="width: 40px; height: 40px; background: linear-gradient(135deg, #ff6600, #ff8533) !important;">
+                                         style="width: 40px; height: 40px; background: var(--primary-gradient) !important;">
                                         <span class="text-white fw-bold">${user.name.charAt(0).toUpperCase()}</span>
                                     </div>
                                 </div>
                                 <div>
                                     <div class="fw-semibold">${user.name}</div>
                                     <small class="text-muted">${user.email}</small>
-                                    ${user.email_verified_at ?
-                                        '<i class="fas fa-check-circle text-success ms-1" title="Verified"></i>' :
-                                        '<i class="fas fa-exclamation-circle text-warning ms-1" title="Unverified"></i>'
-                                    }
                                 </div>
                             </div>
                         </td>
@@ -1242,23 +1235,20 @@
                         </td>
                         <td>
                             <div class="action-buttons">
-                                <button class="btn-action btn-primary" onclick="adminDashboard.showUserDetails(${user.id})"
-                                        title="View Details">
-                                    <i class="fas fa-eye"></i>
-                                </button>
                                 ${user.role !== 'admin' ? `
-                                        <button class="btn-action ${user.is_suspended ? 'btn-reactivate' : 'btn-suspend'}"
-                                                onclick="adminDashboard.toggleUserSuspension(${user.id})"
-                                                title="${user.is_suspended ? 'Reactivate' : 'Suspend'} User">
-                                            <i class="fas ${user.is_suspended ? 'fa-check' : 'fa-ban'}"></i>
-                                        </button>
-                                    ` : ''}
+                                    <button class="btn-action ${user.is_suspended ? 'btn-success' : 'btn-warning'}"
+                                            onclick="adminDashboard.toggleUserSuspension(${user.id})"
+                                            title="${user.is_suspended ? 'Reactivate' : 'Suspend'} User">
+                                        <i class="fas ${user.is_suspended ? 'fa-check' : 'fa-ban'}"></i>
+                                    </button>
+                                ` : ''}
                             </div>
                         </td>
                     </tr>
                 `).join('');
             }
 
+            // Jobs Management (simplified)
             async loadJobs(page = 1) {
                 this.showLoading('jobs', true);
                 try {
@@ -1283,7 +1273,7 @@
                 if (!data.data || data.data.length === 0) {
                     tbody.innerHTML = `
                         <tr>
-                            <td colspan="7" class="text-center py-4">
+                            <td colspan="6" class="text-center py-4">
                                 <p class="text-muted mb-0">No jobs found</p>
                             </td>
                         </tr>
@@ -1294,10 +1284,6 @@
                 tbody.innerHTML = data.data.map(job => `
                     <tr>
                         <td>
-                            <input type="checkbox" class="form-check-input job-checkbox"
-                                   value="${job.id}" onchange="adminDashboard.toggleJobSelection(${job.id})">
-                        </td>
-                        <td>
                             <div>
                                 <div class="fw-semibold">${job.title}</div>
                                 <small class="text-muted">
@@ -1306,13 +1292,15 @@
                             </div>
                         </td>
                         <td>
-                            <div>
-                                <div class="fw-semibold">${job.company?.company_name || 'Unknown'}</div>
-                                <small class="text-muted">${this.formatJobType(job.job_type)}</small>
-                            </div>
+                            <div class="fw-semibold">${job.company?.company_name || 'Unknown'}</div>
                         </td>
                         <td>
-                            <span class="badge bg-secondary">${job.category || 'General'}</span>
+                            ${job.category_display ?
+                                `<span class="badge bg-secondary">${job.category_display}</span>` :
+                                job.category ?
+                                    `<span class="badge bg-light text-dark">${job.category}</span>` :
+                                    '<span class="badge bg-light text-muted">No Category</span>'
+                            }
                         </td>
                         <td>
                             <div class="d-flex flex-column gap-1">
@@ -1325,21 +1313,11 @@
                         </td>
                         <td>
                             <div class="action-buttons">
-                                <button class="btn-action btn-primary" onclick="adminDashboard.showJobDetails(${job.id})"
-                                        title="View Details">
-                                    <i class="fas fa-eye"></i>
-                                </button>
-                                <button class="btn-action ${job.is_flagged ? 'btn-flag flagged' : 'btn-flag'}"
+                                <button class="btn-action ${job.is_flagged ? 'btn-warning' : 'btn-secondary'}"
                                         onclick="adminDashboard.toggleJobFlag(${job.id})"
                                         title="${job.is_flagged ? 'Unflag' : 'Flag'} Job">
                                     <i class="fas fa-flag"></i>
                                 </button>
-                                ${job.status === 'open' ? `
-                                        <button class="btn-action btn-secondary" onclick="adminDashboard.forceCloseJob(${job.id})"
-                                                title="Close Job">
-                                            <i class="fas fa-times-circle"></i>
-                                        </button>
-                                    ` : ''}
                                 <button class="btn-action btn-danger" onclick="adminDashboard.deleteJob(${job.id})"
                                         title="Delete Job">
                                     <i class="fas fa-trash"></i>
@@ -1351,87 +1329,6 @@
             }
 
             // User Actions
-            async showUserDetails(userId) {
-                try {
-                    const user = await this.fetchAPI(`/api/v1/admin/users/${userId}`);
-                    this.renderUserModal(user);
-                    new bootstrap.Modal(document.getElementById('userDetailModal')).show();
-                } catch (error) {
-                    console.error('Error loading user details:', error);
-                    this.showError('Failed to load user details');
-                }
-            }
-
-            renderUserModal(user) {
-                const content = document.getElementById('userDetailContent');
-                content.innerHTML = `
-                    <div class="row">
-                        <div class="col-md-6">
-                            <h6 class="fw-bold mb-3">User Information</h6>
-                            <table class="table table-borderless">
-                                <tr>
-                                    <td class="fw-semibold">Name:</td>
-                                    <td>${user.name}</td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-semibold">Email:</td>
-                                    <td>${user.email}</td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-semibold">Role:</td>
-                                    <td><span class="role-badge ${user.role}">${user.role}</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-semibold">Status:</td>
-                                    <td><span class="status-badge ${user.is_suspended ? 'suspended' : 'active'}">
-                                        ${user.is_suspended ? 'Suspended' : 'Active'}
-                                    </span></td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-semibold">Verified:</td>
-                                    <td>${user.email_verified_at ?
-                                        '<i class="fas fa-check-circle text-success"></i> Yes' :
-                                        '<i class="fas fa-times-circle text-danger"></i> No'
-                                    }</td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-semibold">Joined:</td>
-                                    <td>${this.formatDate(user.created_at)}</td>
-                                </tr>
-                            </table>
-                        </div>
-                        <div class="col-md-6">
-                            ${user.role === 'company' && user.company_profile ? `
-                                    <h6 class="fw-bold mb-3">Company Information</h6>
-                                    <table class="table table-borderless">
-                                        <tr>
-                                            <td class="fw-semibold">Company:</td>
-                                            <td>${user.company_profile.company_name}</td>
-                                        </tr>
-                                        ${user.job_stats ? `
-                                        <tr>
-                                            <td class="fw-semibold">Total Jobs:</td>
-                                            <td>${user.job_stats.total_jobs}</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="fw-semibold">Active Jobs:</td>
-                                            <td>${user.job_stats.active_jobs}</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="fw-semibold">Flagged Jobs:</td>
-                                            <td class="text-danger">${user.job_stats.flagged_jobs}</td>
-                                        </tr>
-                                    ` : ''}
-                                    </table>
-                                ` : user.role === 'employee' ? `
-                                    <h6 class="fw-bold mb-3">Programmer Profile</h6>
-                                    <p class="text-muted">Additional programmer details would be displayed here.</p>
-                                ` : ''}
-                        </div>
-                    </div>
-                `;
-            }
-
             async toggleUserSuspension(userId) {
                 this.confirmAction(
                     'Toggle User Status',
@@ -1452,105 +1349,6 @@
             }
 
             // Job Actions
-            async showJobDetails(jobId) {
-                try {
-                    const job = await this.fetchAPI(`/api/v1/admin/jobs/${jobId}`);
-                    this.renderJobModal(job);
-                    new bootstrap.Modal(document.getElementById('jobDetailModal')).show();
-                } catch (error) {
-                    console.error('Error loading job details:', error);
-                    this.showError('Failed to load job details');
-                }
-            }
-
-            renderJobModal(job) {
-                const content = document.getElementById('jobDetailContent');
-                content.innerHTML = `
-                    <div class="row">
-                        <div class="col-md-8">
-                            <h6 class="fw-bold mb-3">Job Information</h6>
-                            <table class="table table-borderless">
-                                <tr>
-                                    <td class="fw-semibold">Title:</td>
-                                    <td>${job.title}</td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-semibold">Company:</td>
-                                    <td>${job.company?.company_name || 'Unknown'}</td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-semibold">Category:</td>
-                                    <td>${job.category}</td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-semibold">Type:</td>
-                                    <td>${this.formatJobType(job.job_type)}</td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-semibold">Location:</td>
-                                    <td>${job.location}</td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-semibold">Salary:</td>
-                                    <td>${job.salary_range || 'Not specified'}</td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-semibold">Status:</td>
-                                    <td>
-                                        <span class="status-badge ${job.status}">${job.status}</span>
-                                        ${job.is_flagged ? '<span class="status-badge flagged ms-2">Flagged</span>' : ''}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-semibold">Posted:</td>
-                                    <td>${this.formatDate(job.created_at)}</td>
-                                </tr>
-                            </table>
-
-                            ${job.description ? `
-                                    <h6 class="fw-bold mt-4 mb-3">Description</h6>
-                                    <p class="text-muted">${job.description}</p>
-                                ` : ''}
-
-                            ${job.requirements ? `
-                                    <h6 class="fw-bold mt-4 mb-3">Requirements</h6>
-                                    <div class="text-muted">${job.requirements}</div>
-                                ` : ''}
-                        </div>
-                        <div class="col-md-4">
-                            <h6 class="fw-bold mb-3">Contact Information</h6>
-                            <table class="table table-borderless">
-                                ${job.contact_email ? `
-                                        <tr>
-                                            <td class="fw-semibold">Email:</td>
-                                            <td><a href="mailto:${job.contact_email}">${job.contact_email}</a></td>
-                                        </tr>
-                                    ` : ''}
-                                ${job.contact_whatsapp ? `
-                                        <tr>
-                                            <td class="fw-semibold">WhatsApp:</td>
-                                            <td>${job.contact_whatsapp}</td>
-                                        </tr>
-                                    ` : ''}
-                                ${job.application_link ? `
-                                        <tr>
-                                            <td class="fw-semibold">Apply Link:</td>
-                                            <td><a href="${job.application_link}" target="_blank">View Application</a></td>
-                                        </tr>
-                                    ` : ''}
-                            </table>
-
-                            ${job.admin_notes ? `
-                                    <h6 class="fw-bold mt-4 mb-3">Admin Notes</h6>
-                                    <div class="alert alert-warning">
-                                        <small>${job.admin_notes}</small>
-                                    </div>
-                                ` : ''}
-                        </div>
-                    </div>
-                `;
-            }
-
             async toggleJobFlag(jobId) {
                 try {
                     await this.fetchAPI(`/api/v1/admin/jobs/${jobId}/toggle-flag`, {
@@ -1562,28 +1360,6 @@
                     console.error('Error toggling job flag:', error);
                     this.showError('Failed to update job flag status');
                 }
-            }
-
-            async forceCloseJob(jobId) {
-                this.confirmAction(
-                    'Force Close Job',
-                    'Are you sure you want to force close this job posting?',
-                    async () => {
-                        try {
-                            await this.fetchAPI(`/api/v1/admin/jobs/${jobId}/force-close`, {
-                                method: 'PATCH',
-                                body: JSON.stringify({
-                                    reason: 'Force closed by admin'
-                                })
-                            });
-                            this.showSuccess('Job closed successfully');
-                            this.loadJobs(this.currentPage.jobs);
-                        } catch (error) {
-                            console.error('Error force closing job:', error);
-                            this.showError('Failed to close job');
-                        }
-                    }
-                );
             }
 
             async deleteJob(jobId) {
@@ -1605,122 +1381,6 @@
                 );
             }
 
-            // Bulk Actions
-            toggleUserSelection(userId) {
-                if (this.selectedItems.users.has(userId)) {
-                    this.selectedItems.users.delete(userId);
-                } else {
-                    this.selectedItems.users.add(userId);
-                }
-                this.updateBulkActions('users');
-            }
-
-            toggleJobSelection(jobId) {
-                if (this.selectedItems.jobs.has(jobId)) {
-                    this.selectedItems.jobs.delete(jobId);
-                } else {
-                    this.selectedItems.jobs.add(jobId);
-                }
-                this.updateBulkActions('jobs');
-            }
-
-            toggleSelectAll(type, checked) {
-                const checkboxes = document.querySelectorAll(`.${type.slice(0, -1)}-checkbox`);
-                checkboxes.forEach(checkbox => {
-                    checkbox.checked = checked;
-                    const id = parseInt(checkbox.value);
-                    if (checked) {
-                        this.selectedItems[type].add(id);
-                    } else {
-                        this.selectedItems[type].delete(id);
-                    }
-                });
-                this.updateBulkActions(type);
-            }
-
-            updateBulkActions(type) {
-                const count = this.selectedItems[type].size;
-                const bulkActions = document.getElementById(`${type}BulkActions`);
-                const countElement = document.getElementById(
-                    `selected${type.charAt(0).toUpperCase() + type.slice(1)}Count`);
-
-                if (count > 0) {
-                    bulkActions.classList.add('show');
-                    countElement.textContent = `${count} ${type.slice(0, -1)}${count > 1 ? 's' : ''} selected`;
-                } else {
-                    bulkActions.classList.remove('show');
-                }
-            }
-
-            async bulkUserAction(action) {
-                const userIds = Array.from(this.selectedItems.users);
-                if (userIds.length === 0) return;
-
-                this.confirmAction(
-                    `Bulk ${action.charAt(0).toUpperCase() + action.slice(1)} Users`,
-                    `Are you sure you want to ${action} ${userIds.length} selected users?`,
-                    async () => {
-                        try {
-                            await this.fetchAPI('/api/v1/admin/users/bulk-action', {
-                                method: 'POST',
-                                body: JSON.stringify({
-                                    user_ids: userIds,
-                                    action: action
-                                })
-                            });
-                            this.showSuccess(`Users ${action}ed successfully`);
-                            this.clearUserSelection();
-                            this.loadUsers(this.currentPage.users);
-                        } catch (error) {
-                            console.error(`Error bulk ${action} users:`, error);
-                            this.showError(`Failed to ${action} users`);
-                        }
-                    }
-                );
-            }
-
-            async bulkJobAction(action) {
-                const jobIds = Array.from(this.selectedItems.jobs);
-                if (jobIds.length === 0) return;
-
-                this.confirmAction(
-                    `Bulk ${action.charAt(0).toUpperCase() + action.slice(1)} Jobs`,
-                    `Are you sure you want to ${action} ${jobIds.length} selected jobs?`,
-                    async () => {
-                        try {
-                            await this.fetchAPI('/api/v1/admin/jobs/bulk-action', {
-                                method: 'POST',
-                                body: JSON.stringify({
-                                    job_ids: jobIds,
-                                    action: action,
-                                    reason: `Bulk ${action} by admin`
-                                })
-                            });
-                            this.showSuccess(`Jobs ${action}ed successfully`);
-                            this.clearJobSelection();
-                            this.loadJobs(this.currentPage.jobs);
-                        } catch (error) {
-                            console.error(`Error bulk ${action} jobs:`, error);
-                            this.showError(`Failed to ${action} jobs`);
-                        }
-                    }
-                );
-            }
-
-            clearUserSelection() {
-                this.selectedItems.users.clear();
-                document.querySelectorAll('.user-checkbox').forEach(cb => cb.checked = false);
-                document.getElementById('selectAllUsers').checked = false;
-                this.updateBulkActions('users');
-            }
-
-            clearJobSelection() {
-                this.selectedItems.jobs.clear();
-                document.querySelectorAll('.job-checkbox').forEach(cb => cb.checked = false);
-                document.getElementById('selectAllJobs').checked = false;
-                this.updateBulkActions('jobs');
-            }
-
             // Filtering
             filterUsers() {
                 this.currentFilters.users = {
@@ -1735,8 +1395,7 @@
             filterJobs() {
                 this.currentFilters.jobs = {
                     search: document.getElementById('jobSearch').value,
-                    status: document.getElementById('jobStatusFilter').value,
-                    category: document.getElementById('jobCategoryFilter').value
+                    status: document.getElementById('jobStatusFilter').value
                 };
                 this.currentPage.jobs = 1;
                 this.loadJobs(1);
@@ -1750,7 +1409,7 @@
                     return;
                 }
 
-                let html = '<nav><ul class="pagination">';
+                let html = '<nav><ul class="pagination justify-content-center">';
 
                 // Previous
                 if (data.current_page > 1) {
@@ -1796,6 +1455,8 @@
                     this.loadUsers(page);
                 } else if (type === 'jobs') {
                     this.loadJobs(page);
+                } else if (type === 'categories') {
+                    this.loadCategories(page);
                 }
             }
 
@@ -1859,7 +1520,6 @@
             }
 
             showToast(message, type = 'info') {
-                // Create toast element
                 const toastId = 'toast-' + Date.now();
                 const bgClass = type === 'success' ? 'bg-success' : type === 'error' ? 'bg-danger' : 'bg-primary';
 
@@ -1875,7 +1535,6 @@
                     </div>
                 `;
 
-                // Create toast container if it doesn't exist
                 let toastContainer = document.getElementById('toast-container');
                 if (!toastContainer) {
                     toastContainer = document.createElement('div');
@@ -1893,7 +1552,6 @@
                 });
                 toast.show();
 
-                // Remove toast element after it's hidden
                 toastElement.addEventListener('hidden.bs.toast', () => {
                     toastElement.remove();
                 });
@@ -1920,17 +1578,6 @@
                 return this.formatDate(dateString);
             }
 
-            formatJobType(jobType) {
-                const types = {
-                    'full_time': 'Full Time',
-                    'part_time': 'Part Time',
-                    'contract': 'Contract',
-                    'internship': 'Internship',
-                    'freelance': 'Freelance'
-                };
-                return types[jobType] || jobType || 'Not specified';
-            }
-
             debounce(func, wait) {
                 let timeout;
                 return function executedFunction(...args) {
@@ -1947,11 +1594,6 @@
             async refreshActivities() {
                 await this.loadRecentActivities();
                 this.showSuccess('Activities refreshed');
-            }
-
-            async refreshStats() {
-                await this.loadDashboardStats();
-                this.showSuccess('Statistics refreshed');
             }
         }
 
@@ -1972,9 +1614,16 @@
             }
         }
 
+        function refreshActivities() {
+            window.adminDashboard.refreshActivities();
+        }
+
+        function openCategoryModal() {
+            window.adminDashboard.openCategoryModal();
+        }
+
         // Initialize dashboard when DOM is loaded
         document.addEventListener('DOMContentLoaded', function() {
-            // Check if user is authenticated and is admin
             const token = localStorage.getItem('auth_token');
             if (!token) {
                 window.location.href = '/login';
@@ -1991,12 +1640,14 @@
                     e.preventDefault();
                     const activeSection = document.querySelector('.nav-link.active').dataset.section;
                     if (activeSection === 'dashboard') {
-                        adminDashboard.refreshStats();
-                        adminDashboard.refreshActivities();
+                        adminDashboard.loadDashboardStats();
+                        adminDashboard.loadRecentActivities();
                     } else if (activeSection === 'users') {
                         adminDashboard.loadUsers(adminDashboard.currentPage.users);
                     } else if (activeSection === 'jobs') {
                         adminDashboard.loadJobs(adminDashboard.currentPage.jobs);
+                    } else if (activeSection === 'categories') {
+                        adminDashboard.loadCategories(adminDashboard.currentPage.categories);
                     }
                 }
 
@@ -2034,18 +1685,6 @@
             // Trigger resize event on load
             window.dispatchEvent(new Event('resize'));
         });
-
-        // Service Worker for offline functionality (optional)
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function() {
-                navigator.serviceWorker.register('/sw.js').then(function(registration) {
-                    console.log('ServiceWorker registration successful');
-                }, function(err) {
-                    console.log('ServiceWorker registration failed');
-                });
-            });
-        }
     </script>
 </body>
-
 </html>

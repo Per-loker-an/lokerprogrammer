@@ -41,7 +41,7 @@ class JobPostingFactory extends Factory
                 'freelance',
                 'internship'
             ]),
-            'category' => $this->faker->randomElement(['frontend', 'backend', 'fullstack', 'mobile', 'devops'])
+            'category_id' => $this->faker->randomElement(['frontend', 'backend', 'fullstack', 'mobile', 'devops'])
         ];
     }
 

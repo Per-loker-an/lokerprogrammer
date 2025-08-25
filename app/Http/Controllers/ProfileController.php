@@ -22,6 +22,14 @@ class ProfileController extends Controller
             ];
         }
 
+        // Add address completeness status
+        $user->address_completed = $this->isAddressComplete($user);
+
+        // Format avatar URL if exists
+        if ($user->avatar) {
+            $user->avatar = Storage::disk('public')->url('avatars/' . $user->avatar);
+        }
+
         return response()->json($user);
     }
 
@@ -30,11 +38,7 @@ class ProfileController extends Controller
         $user = $request->user();
         $validate = $request->validate([
             'name' => 'nullable|string|max:255',
-            'provinsi' => 'nullable|string|max:255',
-            'kabupaten' => 'nullable|string|max:255',
-            'kecamatan' => 'nullable|string|max:255',
-            'address' => 'nullable|string|max:255',
-            'postal_code' => 'nullable|string|max:255',
+            'phone' => 'nullable|string|max:20',
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg,svg|max:10280',
         ]);
 
@@ -56,17 +60,68 @@ class ProfileController extends Controller
             $user->fill($validate);
             $user->save();
 
+            // Refresh user data with address status
+            $user->refresh();
+            $user->address_completed = $this->isAddressComplete($user);
+
+            // Format avatar URL if exists
+            if ($user->avatar) {
+                $user->avatar = Storage::disk('public')->url('avatars/' . $user->avatar);
+            }
+
             Log::info('Profile updated successfully', ['user_id' => $user->id]);
+
+            return response()->json([
+                'message' => 'Profile updated successfully',
+                'user' => $user,
+            ], 200);
+
         } catch (\Exception $e) {
             Log::error('Profile update failed: ' . $e->getMessage());
             return response()->json([
                 'message' => 'Profile update failed',
             ], 500);
         }
+    }
 
-        return response()->json([
-            'message' => 'Profile updated successfully',
-        ], 200);
+    public function updateAddress(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $validate = $request->validate([
+            'provinsi' => 'required|string|max:255',
+            'kabupaten' => 'required|string|max:255',
+            'kecamatan' => 'nullable|string|max:255',
+            'address' => 'nullable|string|max:500',
+            'postal_code' => 'nullable|string|max:10',
+        ]);
+
+        try {
+            $user->fill($validate);
+            $user->save();
+
+            // Refresh user data
+            $user->refresh();
+            $user->address_completed = $this->isAddressComplete($user);
+
+            // Format avatar URL if exists
+            if ($user->avatar) {
+                $user->avatar = Storage::disk('public')->url('avatars/' . $user->avatar);
+            }
+
+            Log::info('Address updated successfully', ['user_id' => $user->id]);
+
+            return response()->json([
+                'message' => 'Address updated successfully',
+                'user' => $user,
+                'address_completed' => true,
+            ], 200);
+
+        } catch (\Exception $e) {
+            Log::error('Address update failed: ' . $e->getMessage());
+            return response()->json([
+                'message' => 'Address update failed',
+            ], 500);
+        }
     }
 
     public function dashboard(Request $request): JsonResponse
@@ -93,13 +148,20 @@ class ProfileController extends Controller
                             ->get(['id', 'title', 'status', 'is_flagged', 'created_at'])
                     ];
                 }
-            } elseif ($user->role === 'employee') {
-                // Add programmer-specific dashboard data here
+            } elseif ($user->role === 'admin') {
+                // Admin dashboard data - you can customize this
                 $data = [
-                    'saved_jobs' => 0, // Implement saved jobs feature
-                    'applications' => 0, // Implement applications tracking
-                    'profile_views' => 0, // Implement profile views tracking
+                    'total_users' => \App\Models\User::count(),
+                    'total_companies' => \App\Models\User::where('role', 'company')->count(),
+                    'total_employees' => \App\Models\User::where('role', 'employee')->count(),
+                    'total_jobs' => \App\Models\JobPosting::count(),
                 ];
+            } else {
+                // For employees, redirect to profile instead of dashboard
+                return response()->json([
+                    'message' => 'Employees should use profile page instead of dashboard',
+                    'redirect' => '/profile'
+                ], 302);
             }
 
             return response()->json([
@@ -115,4 +177,35 @@ class ProfileController extends Controller
         }
     }
 
+    public function checkAddressComplete(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $isComplete = $this->isAddressComplete($user);
+
+        return response()->json([
+            'address_completed' => $isComplete,
+            'user' => $user
+        ]);
+    }
+
+
+    // Also add the address check endpoint method to ProfileController
+    public function checkAddressEndpoint(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $isComplete = $this->isAddressComplete($user);
+
+        return response()->json([
+            'address_completed' => $isComplete,
+            'message' => $isComplete ? 'Address is complete' : 'Address information is incomplete'
+        ]);
+    }
+
+    /**
+     * Check if user address is complete (only province and kabupaten required)
+     */
+    private function isAddressComplete($user): bool
+    {
+        return !empty($user->provinsi) && !empty($user->kabupaten);
+    }
 }
