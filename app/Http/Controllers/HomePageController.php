@@ -67,7 +67,7 @@ class HomePageController extends Controller
                         $categoryQuery->where('name', 'ilike', "%{$validated['category']}%");
                     });
                 }
-                
+
                 if (!empty($validated['category_id'])) {
                     $query->where('category_id', $validated['category_id']);
                 }
@@ -124,7 +124,7 @@ class HomePageController extends Controller
                             // Simple relevance scoring based on title match
                             $searchTerm = $validated['search'];
                             $query->orderByRaw("
-                                CASE 
+                                CASE
                                     WHEN title ILIKE '%{$searchTerm}%' THEN 1
                                     WHEN description ILIKE '%{$searchTerm}%' THEN 2
                                     ELSE 3
@@ -152,11 +152,7 @@ class HomePageController extends Controller
                         'salary_range' => $job->salary_range,
                         'location' => $job->location,
                         'job_type' => $job->job_type,
-                        'contact_email' => $job->contact_email,
-                        'contact_whatsapp' => $job->contact_whatsapp,
-                        'application_link' => $job->application_link,
                         'created_at' => $job->created_at,
-                        'updated_at' => $job->updated_at,
                         'company' => $job->company,
                         'category' => $job->category,
                         'skills' => $this->extractSkills($job->requirements), // Extract skills from requirements
@@ -223,7 +219,7 @@ class HomePageController extends Controller
 
             $page = $validated['page'] ?? 1;
             $perPage = $validated['per_page'] ?? 10;
-            
+
             $cacheKey = 'companies.list.' . md5(http_build_query($validated)) . '.page.' . $page;
             $cacheDuration = 600; // 10 minutes
 
@@ -309,11 +305,11 @@ class HomePageController extends Controller
 
         } catch (\Exception $e) {
             Log::error('Error fetching job posting details for ID: ' . $id, [$e->getMessage()]);
-            
+
             if ($e instanceof \Illuminate\Database\Eloquent\ModelNotFoundException) {
                 return response()->json(['message' => 'Job posting not found'], 404);
             }
-            
+
             return response()->json(['message' => 'Something went wrong'], 500);
         }
     }
@@ -403,7 +399,7 @@ class HomePageController extends Controller
                         ->distinct()
                         ->limit(5)
                         ->pluck('title');
-                    
+
                     $suggestions['titles'] = $titleSuggestions;
                 }
 
@@ -416,7 +412,7 @@ class HomePageController extends Controller
                         ->distinct()
                         ->limit(5)
                         ->pluck('company_name');
-                    
+
                     $suggestions['companies'] = $companySuggestions;
                 }
 
@@ -428,7 +424,7 @@ class HomePageController extends Controller
                         ->distinct()
                         ->limit(5)
                         ->pluck('location');
-                    
+
                     $suggestions['locations'] = $locationSuggestions;
                 }
 
@@ -476,15 +472,15 @@ class HomePageController extends Controller
     private function isRemoteJob($job): bool
     {
         $remoteKeywords = ['remote', 'work from home', 'wfh', 'telecommute', 'anywhere'];
-        
+
         $searchText = strtolower($job->location . ' ' . $job->description . ' ' . $job->requirements);
-        
+
         foreach ($remoteKeywords as $keyword) {
             if (strpos($searchText, $keyword) !== false) {
                 return true;
             }
         }
-        
+
         return false;
     }
 

@@ -19,9 +19,9 @@ Route::prefix('v1')->name('v1.')->group(function () {
     // Public homepage routes with enhanced filtering and sorting
     Route::middleware('throttle:60,1')->controller(HomePageController::class)->group(function () {
         Route::get('/homepage', 'index')->name('home.index');
-        Route::get('/homepage/{id}', 'details')->name('home.details');
+        Route::get('/homepage/{id}', 'details')->name('home.details')->middleware('auth:sanctum');
         Route::get('/companies', 'companies')->name('company.list');
-        
+
         // Enhanced category and filtering endpoints
         Route::get('/jobs/count-per-category', 'jobsCountPerCategory')->name('job.countPerCategory');
         Route::get('/filter-options', 'getFilterOptions')->name('filter.options');
