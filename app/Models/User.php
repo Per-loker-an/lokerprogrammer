@@ -6,6 +6,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable implements MustVerifyEmail
@@ -42,8 +43,33 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function getAvatarAttribute(): ?string
     {
-        return $this->attributes['avatar'] ?? null;
+        $avatar = $this->attributes['avatar'] ?? null;
+        if ($avatar) {
+            // Return full URL for avatar
+            return Storage::disk('public')->url('avatars/' . $avatar);
+        }
+        return null;
     }
+
+    public function isAddressComplete(): bool
+    {
+        return !empty($this->provinsi) && !empty($this->kabupaten);
+    }
+
+    public function getProfileCompletionAttribute(): int
+    {
+        $fields = ['name', 'email', 'phone', 'provinsi', 'kabupaten'];
+        $completed = 0;
+
+        foreach ($fields as $field) {
+            if (!empty($this->$field)) {
+                $completed++;
+            }
+        }
+
+        return round(($completed / count($fields)) * 100);
+    }
+
 
     public function companyProfile()
     {
@@ -73,6 +99,9 @@ class User extends Authenticatable implements MustVerifyEmail
         ];
     }
 
+    protected $appends = ['profile_completion'];
+
+
     public function scopeActive($query)
     {
         return $query->where('is_suspended', false);
@@ -88,6 +117,14 @@ class User extends Authenticatable implements MustVerifyEmail
         return $query->where('role', $role);
     }
 
+    public function scopeAddressComplete($query)
+    {
+        return $query->whereNotNull('provinsi')
+            ->where('provinsi', '!=', '')
+            ->whereNotNull('kabupaten')
+            ->where('kabupaten', '!=', '');
+    }
+
     // Admin methods
     public function isAdmin()
     {
@@ -101,7 +138,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function isProgrammer()
     {
-        return $this->role === 'programmer';
+        return $this->role === 'employee';
     }
 
     public function suspend($reason = null)

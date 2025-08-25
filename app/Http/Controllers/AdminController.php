@@ -1,11 +1,10 @@
-<?php
-
-namespace App\Http\Controllers;
+<?php namespace App\Http\Controllers;
 
 use App\Http\Middleware\AdminMiddleware;
 use App\Models\User;
 use App\Models\JobPosting;
 use App\Models\CompanyProfile;
+use App\Models\Category;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -14,18 +13,16 @@ use Illuminate\Support\Facades\DB;
 
 class AdminController extends Controller
 {
-    // Dashboard page
     public function dashboard()
     {
         return view('admin.dashboard');
     }
 
-    // Dashboard stats API
     public function getDashboardStats(): JsonResponse
     {
         try {
             $cacheKey = 'admin.dashboard.stats';
-            $cacheDuration = 300; // 5 minutes
+            $cacheDuration = 300;
 
             $stats = Cache::remember($cacheKey, $cacheDuration, function () {
                 return [
@@ -36,11 +33,11 @@ class AdminController extends Controller
                     'active_jobs' => JobPosting::where('status', 'open')->count(),
                     'suspicious_jobs' => JobPosting::where('is_flagged', true)->count(),
                     'jobs_this_month' => JobPosting::whereMonth('created_at', now()->month)
-                        ->whereYear('created_at', now()->year)
-                        ->count(),
+                        ->whereYear('created_at', now()->year)->count(),
                     'users_this_month' => User::whereMonth('created_at', now()->month)
-                        ->whereYear('created_at', now()->year)
-                        ->count(),
+                        ->whereYear('created_at', now()->year)->count(),
+                    'total_categories' => Category::count(),
+                    'categories_with_jobs' => Category::has('jobPostings')->count(),
                 ];
             });
 
@@ -51,7 +48,6 @@ class AdminController extends Controller
         }
     }
 
-    // Get all users with pagination and filtering
     public function getUsers(Request $request): JsonResponse
     {
         try {
@@ -66,12 +62,11 @@ class AdminController extends Controller
             $query = User::with(['companyProfile'])
                 ->select(['id', 'name', 'email', 'role', 'email_verified_at', 'created_at', 'is_suspended']);
 
-            // Apply filters
             if (isset($validated['search'])) {
                 $search = $validated['search'];
                 $query->where(function ($q) use ($search) {
                     $q->where('name', 'ilike', '%' . $search . '%')
-                      ->orWhere('email', 'ilike', '%' . $search . '%');
+                        ->orWhere('email', 'ilike', '%' . $search . '%');
                 });
             }
 
@@ -87,13 +82,11 @@ class AdminController extends Controller
                 }
             }
 
-            // Apply sorting
             $sortBy = $validated['sort_by'] ?? 'created_at';
             $sortOrder = $validated['sort_order'] ?? 'desc';
             $query->orderBy($sortBy, $sortOrder);
 
             $users = $query->paginate(15);
-
             return response()->json($users);
         } catch (\Exception $e) {
             Log::error('Admin get users failed: ' . $e->getMessage());
@@ -101,29 +94,32 @@ class AdminController extends Controller
         }
     }
 
-    // Get all job postings with pagination and filtering
     public function getJobPostings(Request $request): JsonResponse
     {
         try {
             $validated = $request->validate([
                 'search' => 'nullable|string|max:255',
                 'status' => 'nullable|string|in:open,closed,flagged',
-                'category' => 'nullable|string|in:frontend,backend,fullstack,mobile,devops',
+                'category_id' => 'nullable|integer|exists:categories,id',
                 'sort_by' => 'nullable|string|in:title,created_at,status,category',
                 'sort_order' => 'nullable|string|in:asc,desc',
             ]);
 
-            $query = JobPosting::with(['company:id,company_name,user_id'])
-                ->select(['id', 'title', 'company_profile_id', 'location', 'job_type', 'category', 'status', 'is_flagged', 'created_at']);
+            $query = JobPosting::with(['company:id,company_name,user_id', 'category:id,name,logo_path'])
+                ->select([
+                    'id', 'title', 'company_profile_id', 'location', 'job_type', 'category_id', 'status', 'is_flagged', 'created_at'
+                ]);
 
-            // Apply filters
             if (isset($validated['search'])) {
                 $search = $validated['search'];
                 $query->where(function ($q) use ($search) {
                     $q->where('title', 'ilike', '%' . $search . '%')
-                      ->orWhereHas('company', function ($q2) use ($search) {
-                          $q2->where('company_name', 'ilike', '%' . $search . '%');
-                      });
+                        ->orWhereHas('company', function ($q2) use ($search) {
+                            $q2->where('company_name', 'ilike', '%' . $search . '%');
+                        })
+                        ->orWhereHas('category', function ($q3) use ($search) {
+                            $q3->where('name', 'ilike', '%' . $search . '%');
+                        });
                 });
             }
 
@@ -135,16 +131,31 @@ class AdminController extends Controller
                 }
             }
 
-            if (isset($validated['category'])) {
-                $query->where('category', $validated['category']);
+            // Filter by category (new dynamic categories)
+            if (isset($validated['category_id'])) {
+                $query->where('category_id', $validated['category_id']);
             }
 
-            // Apply sorting
             $sortBy = $validated['sort_by'] ?? 'created_at';
             $sortOrder = $validated['sort_order'] ?? 'desc';
-            $query->orderBy($sortBy, $sortOrder);
+
+            if ($sortBy === 'category') {
+                $query->leftJoin('categories', 'job_postings.category_id', '=', 'categories.id')
+                    ->orderBy('categories.name', $sortOrder)
+                    ->orderBy('job_postings.category', $sortOrder);
+            } else {
+                $query->orderBy($sortBy, $sortOrder);
+            }
 
             $jobs = $query->paginate(15);
+
+            // Transform data to include category info
+            $jobs->getCollection()->transform(function ($job) {
+                $jobData = $job->toArray();
+                $jobData['category_display'] = $job->category_name; // Uses accessor from model
+                $jobData['category_logo'] = $job->category_logo; // Uses accessor from model
+                return $jobData;
+            });
 
             return response()->json($jobs);
         } catch (\Exception $e) {
@@ -153,18 +164,15 @@ class AdminController extends Controller
         }
     }
 
-    // Toggle user suspension
     public function toggleUserSuspension(Request $request, int $userId): JsonResponse
     {
         try {
             $user = User::findOrFail($userId);
 
-            // Prevent admin from suspending themselves
             if ($user->id === $request->user()->id) {
                 return response()->json(['message' => 'Cannot suspend your own account'], 400);
             }
 
-            // Prevent suspending other admins
             if ($user->role === 'admin') {
                 return response()->json(['message' => 'Cannot suspend admin accounts'], 400);
             }
@@ -172,11 +180,9 @@ class AdminController extends Controller
             $user->is_suspended = !$user->is_suspended;
             $user->save();
 
-            // Clear cache
             Cache::forget('admin.dashboard.stats');
 
             $action = $user->is_suspended ? 'suspended' : 'reactivated';
-
             Log::info("Admin {$request->user()->id} {$action} user {$userId}");
 
             return response()->json([
@@ -189,21 +195,17 @@ class AdminController extends Controller
         }
     }
 
-    // Flag/unflag suspicious job
     public function toggleJobFlag(Request $request, int $jobId): JsonResponse
     {
         try {
             $job = JobPosting::findOrFail($jobId);
-
             $job->is_flagged = !$job->is_flagged;
             $job->save();
 
-            // Clear related caches
             Cache::forget('admin.dashboard.stats');
             Cache::tags(['jobs-list'])->flush();
 
             $action = $job->is_flagged ? 'flagged as suspicious' : 'unflagged';
-
             Log::info("Admin {$request->user()->id} {$action} job {$jobId}");
 
             return response()->json([
@@ -216,18 +218,15 @@ class AdminController extends Controller
         }
     }
 
-    // Force close job posting
     public function forceCloseJob(Request $request, int $jobId): JsonResponse
     {
         try {
             $job = JobPosting::findOrFail($jobId);
-
             $job->status = 'closed';
             $job->is_flagged = true;
             $job->admin_notes = $request->input('reason', 'Closed by admin');
             $job->save();
 
-            // Clear related caches
             Cache::forget('admin.dashboard.stats');
             Cache::tags(['jobs-list'])->flush();
 
@@ -240,14 +239,12 @@ class AdminController extends Controller
         }
     }
 
-    // Delete job posting (soft delete)
     public function deleteJob(Request $request, int $jobId): JsonResponse
     {
         try {
             $job = JobPosting::findOrFail($jobId);
             $job->delete();
 
-            // Clear related caches
             Cache::forget('admin.dashboard.stats');
             Cache::tags(['jobs-list'])->flush();
 
@@ -260,23 +257,20 @@ class AdminController extends Controller
         }
     }
 
-    // Get user details
     public function getUserDetails(int $userId): JsonResponse
     {
         try {
-            $user = User::with(['companyProfile'])
-                ->findOrFail($userId);
+            $user = User::with(['companyProfile'])->findOrFail($userId);
 
-            // Get additional stats for this user
             if ($user->role === 'company') {
                 $user->job_stats = [
-                    'total_jobs' => JobPosting::whereHas('company', function($q) use ($userId) {
+                    'total_jobs' => JobPosting::whereHas('company', function ($q) use ($userId) {
                         $q->where('user_id', $userId);
                     })->count(),
-                    'active_jobs' => JobPosting::whereHas('company', function($q) use ($userId) {
+                    'active_jobs' => JobPosting::whereHas('company', function ($q) use ($userId) {
                         $q->where('user_id', $userId);
                     })->where('status', 'open')->count(),
-                    'flagged_jobs' => JobPosting::whereHas('company', function($q) use ($userId) {
+                    'flagged_jobs' => JobPosting::whereHas('company', function ($q) use ($userId) {
                         $q->where('user_id', $userId);
                     })->where('is_flagged', true)->count(),
                 ];
@@ -289,26 +283,28 @@ class AdminController extends Controller
         }
     }
 
-    // Get job details
     public function getJobDetails(int $jobId): JsonResponse
     {
         try {
-            $job = JobPosting::with(['company.user'])
-                ->findOrFail($jobId);
+            $job = JobPosting::with(['company.user', 'category'])->findOrFail($jobId);
 
-            return response()->json($job);
+            // Add category display info
+            $jobData = $job->toArray();
+            $jobData['category_display'] = $job->category_name;
+            $jobData['category_logo'] = $job->category_logo;
+
+            return response()->json($jobData);
         } catch (\Exception $e) {
             Log::error('Admin get job details failed: ' . $e->getMessage());
             return response()->json(['message' => 'Job not found'], 404);
         }
     }
 
-    // Get recent activities
     public function getRecentActivities(): JsonResponse
     {
         try {
             $cacheKey = 'admin.recent.activities';
-            $cacheDuration = 180; // 3 minutes
+            $cacheDuration = 180;
 
             $activities = Cache::remember($cacheKey, $cacheDuration, function () {
                 $recentUsers = User::select(['id', 'name', 'email', 'role', 'created_at'])
@@ -323,20 +319,35 @@ class AdminController extends Controller
                         ];
                     });
 
-                $recentJobs = JobPosting::with(['company:id,company_name'])
-                    ->select(['id', 'title', 'company_profile_id', 'status', 'created_at'])
+                $recentJobs = JobPosting::with(['company:id,company_name', 'category:id,name'])
+                    ->select(['id', 'title', 'company_profile_id', 'category_id', 'status', 'created_at'])
                     ->orderBy('created_at', 'desc')
                     ->limit(5)
                     ->get()
                     ->map(function ($job) {
+                        $jobData = $job->toArray();
+                        $jobData['category_display'] = $job->category_name;
                         return [
                             'type' => 'job_posted',
-                            'data' => $job,
+                            'data' => $jobData,
                             'created_at' => $job->created_at
                         ];
                     });
 
+                $recentCategories = Category::select(['id', 'name', 'created_at'])
+                    ->orderBy('created_at', 'desc')
+                    ->limit(3)
+                    ->get()
+                    ->map(function ($category) {
+                        return [
+                            'type' => 'category_created',
+                            'data' => $category,
+                            'created_at' => $category->created_at
+                        ];
+                    });
+
                 return $recentUsers->concat($recentJobs)
+                    ->concat($recentCategories)
                     ->sortByDesc('created_at')
                     ->take(10)
                     ->values();
@@ -349,7 +360,6 @@ class AdminController extends Controller
         }
     }
 
-    // Bulk actions for users
     public function bulkUserAction(Request $request): JsonResponse
     {
         try {
@@ -362,7 +372,6 @@ class AdminController extends Controller
             $userIds = $validated['user_ids'];
             $action = $validated['action'];
 
-            // Prevent admin from affecting themselves or other admins
             $users = User::whereIn('id', $userIds)
                 ->where('id', '!=', $request->user()->id)
                 ->where('role', '!=', 'admin')
@@ -373,13 +382,11 @@ class AdminController extends Controller
             }
 
             $isSuspended = $action === 'suspend';
-
             foreach ($users as $user) {
                 $user->is_suspended = $isSuspended;
                 $user->save();
             }
 
-            // Clear cache
             Cache::forget('admin.dashboard.stats');
 
             Log::info("Admin {$request->user()->id} bulk {$action} users: " . implode(',', $userIds));
@@ -394,7 +401,6 @@ class AdminController extends Controller
         }
     }
 
-    // Bulk actions for jobs
     public function bulkJobAction(Request $request): JsonResponse
     {
         try {
@@ -430,12 +436,11 @@ class AdminController extends Controller
                         break;
                     case 'delete':
                         $job->delete();
-                        continue 2; // Skip save() for deleted jobs
+                        continue 2;
                 }
                 $job->save();
             }
 
-            // Clear related caches
             Cache::forget('admin.dashboard.stats');
             Cache::tags(['jobs-list'])->flush();
 
@@ -448,6 +453,68 @@ class AdminController extends Controller
         } catch (\Exception $e) {
             Log::error('Admin bulk job action failed: ' . $e->getMessage());
             return response()->json(['message' => 'Failed to perform bulk action'], 500);
+        }
+    }
+
+    // New method: Get category statistics for dashboard
+    public function getCategoryStats(): JsonResponse
+    {
+        try {
+            $categories = Category::withCount('jobPostings')
+                ->orderBy('job_postings_count', 'desc')
+                ->limit(10)
+                ->get()
+                ->map(function ($category) {
+                    return [
+                        'id' => $category->id,
+                        'name' => $category->name,
+                        'logo_url' => $category->logo_url,
+                        'jobs_count' => $category->job_postings_count
+                    ];
+                });
+
+            return response()->json($categories);
+        } catch (\Exception $e) {
+            Log::error('Admin get category stats failed: ' . $e->getMessage());
+            return response()->json(['message' => 'Failed to load category statistics'], 500);
+        }
+    }
+
+    // New method: Get job distribution by category
+    public function getJobsByCategory(): JsonResponse
+    {
+        try {
+            $cacheKey = 'admin.jobs.by.category';
+            $data = Cache::remember($cacheKey, 600, function () {
+                // Dynamic categories
+                $dynamicCategories = Category::withCount([
+                    'jobPostings',
+                    'jobPostings as active_jobs_count' => function ($query) {
+                        $query->where('status', 'open')->where('is_flagged', false);
+                    }
+                ])->get();
+
+                $result = [];
+
+                // Add dynamic categories
+                foreach ($dynamicCategories as $category) {
+                    $result[] = [
+                        'id' => $category->id,
+                        'name' => $category->name,
+                        'logo_url' => $category->logo_url,
+                        'total_jobs' => $category->job_postings_count,
+                        'active_jobs' => $category->active_jobs_count,
+                        'type' => 'dynamic'
+                    ];
+                }
+
+                return collect($result)->sortByDesc('total_jobs')->values();
+            });
+
+            return response()->json($data);
+        } catch (\Exception $e) {
+            Log::error('Admin get jobs by category failed: ' . $e->getMessage());
+            return response()->json(['message' => 'Failed to load job distribution'], 500);
         }
     }
 }
