@@ -33,11 +33,6 @@ class RegisterController extends Controller
                 'email' => $validate['email'],
                 'password' => Hash::make($validate['password']),
                 'role' => 'employee',
-                'provinsi' => $validate['provinsi'],
-                'kabupaten' => $validate['kabupaten'],
-                'kecamatan' => $validate['kecamatan'],
-                'address' => $validate['address'],
-                'postal_code' => $validate['postal_code'],
             ]);
 
             if ($this->otpService->sendOtp('email', $user)) {
@@ -73,11 +68,6 @@ class RegisterController extends Controller
                 'email' => $validate['email'],
                 'password' => Hash::make($validate['password']),
                 'role' => 'company',
-                'provinsi' => $validate['provinsi'],
-                'kabupaten' => $validate['kabupaten'],
-                'kecamatan' => $validate['kecamatan'],
-                'address' => $validate['address'],
-                'postal_code' => $validate['postal_code'],
             ]);
 
             $user->companyProfile()->create([
