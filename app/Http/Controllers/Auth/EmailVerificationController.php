@@ -42,11 +42,11 @@ class EmailVerificationController extends Controller
                     'token' => $token,
                     'role' => $user->role,
                 ], 200);
+            } else {   
+                return response()->json([
+                    'message' => 'Invalid OTP or OTP expired'
+                ], 400);
             }
-
-            return response()->json([
-                'message' => 'Invalid OTP or OTP expired'
-            ], 400);
         } catch (\Exception $e) {
             Log::error('Email verification failed: ' . $e->getMessage());
             return response()->json([
